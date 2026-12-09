@@ -1,0 +1,358 @@
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VATSky | Virtual Aviation Network</title>
+<meta name="description" content="VATSky bağımsız sanal havacılık ağı. Pilot ol, uçuşlarını kaydet ve kariyerine başla.">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#f5f8ff;font-family:Arial,sans-serif}
+header{min-height:76px;padding:12px 7%;display:flex;align-items:center;justify-content:space-between;background:#0b1c32;border-bottom:1px solid #203653;position:sticky;top:0;z-index:5;gap:15px}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;color:#fff}
+.logo span{color:#39bdf8}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav a{color:#b9c9dc;text-decoration:none;font-size:14px}
+nav a:hover{color:#39bdf8}
+.btn{display:inline-block;background:#159bd5;color:white;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.btn.secondary{background:#183451;border:1px solid #31516e}
+.hero{padding:105px 8% 95px;background:linear-gradient(90deg,rgba(5,17,34,.97),rgba(5,17,34,.68)),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85') center/cover}
+.tag{color:#48c5ff;font-size:13px;font-weight:bold;letter-spacing:3px}
+h1{font-size:clamp(38px,6vw,67px);line-height:1.08;max-width:750px;margin:20px 0}
+.hero p{color:#b8c8dc;line-height:1.8;max-width:600px;font-size:17px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+section{padding:65px 8%}
+.section-title{font-size:30px;margin:0 0 12px}
+.sub{color:#91a7bf;line-height:1.7;margin-bottom:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#0d2038;border:1px solid #203b59;border-radius:12px;padding:25px}
+.symbol{font-size:28px}
+.card h3{margin:15px 0 9px}
+.card p{color:#9db1c8;line-height:1.7;font-size:14px}
+.card a{color:#45c2fa;text-decoration:none;font-size:14px;font-weight:bold}
+.card .coming{color:#8ba3bb;font-size:13px}
+.live-panel{background:#0d2038;border:1px solid #244767;border-radius:14px;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.live-dot{display:inline-block;width:9px;height:9px;background:#35d68b;border-radius:50%;margin-right:8px}
+.live-panel h3{font-size:24px;margin:12px 0}
+.live-panel p{color:#a8bdd2;line-height:1.8}
+.live-info{background:#102944;border:1px solid #294968;border-radius:10px;padding:20px}
+.live-info strong{display:block;margin-bottom:8px}
+.live-info p{font-size:13px;margin:0}
+.banner{background:#0c2440;border:1px solid #244767;border-radius:15px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.banner p{color:#a8bdd2}
+footer{padding:30px 8%;border-top:1px solid #203653;color:#8196ad;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+
+/* Giriş ve kayıt penceresi */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{width:100%;max-width:430px;background:#10243d;border:1px solid #31516e;border-radius:14px;padding:30px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-box h2{color:#48c5ff;margin-top:0}
+.modal-box label{display:block;color:#c5d6e8;font-size:13px;margin:12px 0 6px}
+.modal-box input{width:100%;padding:13px;border-radius:7px;border:1px solid #42617d;background:#071426;color:white;font-size:15px}
+.modal-box input:focus{outline:1px solid #39bdf8}
+.modal-box .btn{width:100%;margin-top:18px}
+.close{position:absolute;right:13px;top:10px;background:transparent;color:white;font-size:25px;padding:5px}
+.message{font-size:14px;line-height:1.6;margin-top:15px;color:#9fe4ff;overflow-wrap:anywhere}
+.switch{text-align:center;color:#b8c8dc;font-size:13px;margin-top:18px}
+.switch a{color:#48c5ff;cursor:pointer}
+#accountInfo{color:#67e5ad;font-size:12px}
+@media(max-width:850px){
+header{padding:15px 5%;align-items:flex-start;flex-direction:column}
+nav{gap:12px}
+nav a{font-size:12px}
+}
+@media(max-width:750px){
+.hero{padding:75px 6%}
+section{padding:50px 6%}
+.live-panel{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VAT<span>SKY</span></div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#sistemler">Sistemler</a>
+    <a href="#canli">Canlı Uçuşlar</a>
+    <a href="profile.html">Pilot Profilim</a>
+    <span id="accountInfo"></span>
+    <button class="btn secondary" onclick="openModal('login')">Giriş Yap</button>
+    <button class="btn" onclick="openModal('register')">Kayıt Ol</button>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="anasayfa">
+  <div class="tag">VIRTUAL AVIATION NETWORK</div>
+  <h1>Gökyüzünde kendi kariyerini oluştur.</h1>
+  <p>VATSky ile sanal havacılık dünyasına katıl. Uçuşlarını kaydet, uçuş saatlerini artır, yeni rütbeler kazan ve havacılık kariyerini geliştir.</p>
+  <div class="actions">
+    <button class="btn" onclick="openModal('register')">Pilot Ol →</button>
+    <a class="btn secondary" href="#sistemler">Sistemleri Keşfet</a>
+  </div>
+</section>
+
+<section id="canli">
+  <h2 class="section-title">Canlı Uçuş Trafiği</h2>
+  <p class="sub">VATSky canlı uçuş ağı geliştirme aşamasında.</p>
+
+  <div class="live-panel">
+    <div>
+      <div class="tag"><span class="live-dot"></span>VATSKY LIVE</div>
+      <h3>Gökyüzündeki pilotlarımızı takip et.</h3>
+      <p>VATSky ağına bağlanan pilotların uçaklarını, rotalarını ve uçuş bilgilerini gösterecek kendi canlı haritamızı geliştiriyoruz.</p>
+      <span class="coming">Canlı harita yakında.</span>
+    </div>
+    <div class="live-info">
+      <strong>📡 VATSky Canlı Ağ</strong>
+      <p>Bu bölüm şu anda geliştirme aşamasındadır. Henüz gerçek VATSky uçuş verisi gösterilmemektedir.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sistemler">
+  <h2 class="section-title">VATSky Sistemleri</h2>
+  <p class="sub">Birbirine bağlı sanal havacılık deneyimi.</p>
+
+  <div class="cards">
+    <article class="card">
+      <div class="symbol">👨‍✈️</div>
+      <h3>Pilot Kariyeri</h3>
+      <p>Kişisel profilini yönet, uçuş saatlerini takip et ve yeni rütbelere yüksel.</p>
+      <a href="profile.html">Profili Gör →</a>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🛫</div>
+      <h3>Uçuş Sistemi</h3>
+      <p>Uçuşlarını kaydet, rotalarını ve uçuş geçmişini takip et.</p>
+      <a href="profile.html">Uçuş Kayıtları →</a>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🌐</div>
+      <h3>Sanal Havayolları</h3>
+      <p>Sanal havayolu organizasyonları ve pilot ekipleri için altyapı.</p>
+      <span class="coming">Geliştiriliyor</span>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🏆</div>
+      <h3>Liderlik Tablosu</h3>
+      <p>Pilotların uçuş saatleri ve kariyer başarılarına göre sıralanması.</p>
+      <span class="coming">Geliştiriliyor</span>
+    </article>
+
+    <article class="card">
+      <div class="symbol">📡</div>
+      <h3>Canlı Uçuş Haritası</h3>
+      <p>VATSky pilotlarının uçuşlarını kendi haritamızda takip edeceğiz.</p>
+      <span class="coming">Geliştiriliyor</span>
+    </article>
+
+    <article class="card">
+      <div class="symbol">⚙️</div>
+      <h3>Yönetim Paneli</h3>
+      <p>Pilotları, uçuşları, duyuruları ve sistem yetkilerini yönetme.</p>
+      <span class="coming">Geliştiriliyor</span>
+    </article>
+  </div>
+</section>
+
+<section id="hakkinda">
+  <div class="banner">
+    <div>
+      <h2>VATSky ailesine katıl.</h2>
+      <p>Kendi sanal havacılık kariyerini oluşturmaya başla.</p>
+    </div>
+    <button class="btn" onclick="openModal('register')">Pilot Ol →</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div><strong>VATSky</strong> · Virtual Aviation Network</div>
+  <div>Bağımsız bir sanal havacılık ağıdır.</div>
+</footer>
+
+<!-- Üyelik penceresi -->
+<div class="modal" id="authModal">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()">×</button>
+
+    <div id="registerForm">
+      <h2>Pilot Kaydı</h2>
+      <p style="color:#a8bdd2;font-size:13px">VATSky pilot topluluğuna katıl.</p>
+
+      <label>Kullanıcı adı</label>
+      <input id="regUsername" type="text" minlength="3" maxlength="30" placeholder="Kullanıcı adın">
+
+      <label>E-posta adresi</label>
+      <input id="regEmail" type="email" placeholder="ornek@mail.com">
+
+      <label>Şifre (en az 8 karakter)</label>
+      <input id="regPassword" type="password" minlength="8" placeholder="Şifren">
+
+      <button class="btn" id="registerButton" onclick="registerPilot()">Hesap Oluştur</button>
+      <div class="message" id="registerMessage" aria-live="polite"></div>
+
+      <div class="switch">Zaten hesabın var mı? <a onclick="showForm('login')">Giriş yap</a></div>
+    </div>
+
+    <div id="loginForm" style="display:none">
+      <h2>Pilot Girişi</h2>
+      <p style="color:#a8bdd2;font-size:13px">VATSky hesabına giriş yap.</p>
+
+      <label>E-posta adresi</label>
+      <input id="loginEmail" type="email" placeholder="ornek@mail.com">
+
+      <label>Şifre</label>
+      <input id="loginPassword" type="password" placeholder="Şifren">
+
+      <button class="btn" id="loginButton" onclick="loginPilot()">Giriş Yap</button>
+      <div class="message" id="loginMessage" aria-live="polite"></div>
+
+      <div class="switch">Hesabın yok mu? <a onclick="showForm('register')">Kayıt ol</a></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const modal = document.getElementById("authModal");
+
+function openModal(type){
+  modal.classList.add("show");
+  showForm(type);
+}
+
+function closeModal(){
+  modal.classList.remove("show");
+}
+
+function showForm(type){
+  document.getElementById("registerForm").style.display =
+    type === "register" ? "block" : "none";
+
+  document.getElementById("loginForm").style.display =
+    type === "login" ? "block" : "none";
+}
+
+async function registerPilot(){
+  const username = document.getElementById("regUsername").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+  const message = document.getElementById("registerMessage");
+  const button = document.getElementById("registerButton");
+
+  if(username.length < 3){
+    message.textContent = "Kullanıcı adı en az 3 karakter olmalı.";
+    return;
+  }
+
+  if(password.length < 8){
+    message.textContent = "Şifre en az 8 karakter olmalı.";
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = "Kayıt oluşturuluyor...";
+
+  try{
+    const response = await fetch("/api/register", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username,email,password})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      message.textContent = data.message || "Kayıt başarısız.";
+      return;
+    }
+
+    document.getElementById("loginEmail").value = email;
+    showForm("login");
+    document.getElementById("loginMessage").textContent =
+      "Kayıt başarılı! Pilot ID: " + data.pilotId +
+      ". Şimdi giriş yapabilirsin.";
+
+  }catch(error){
+    message.textContent = "Sunucuya bağlanılamadı. Sunucunun çalıştığını kontrol et.";
+  }finally{
+    button.disabled = false;
+  }
+}
+
+async function loginPilot(){
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+  const message = document.getElementById("loginMessage");
+  const button = document.getElementById("loginButton");
+
+  button.disabled = true;
+  message.textContent = "Giriş yapılıyor...";
+
+  try{
+    const response = await fetch("/api/login", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,password})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      message.textContent = data.message || "E-posta veya şifre hatalı.";
+      return;
+    }
+
+    localStorage.setItem("vatsky_token", data.token);
+    localStorage.setItem("vatsky_user", JSON.stringify(data.pilot));
+
+    updateAccountInfo();
+    message.textContent = "Giriş başarılı! Hoş geldin, " + data.pilot.username + ".";
+
+  }catch(error){
+    message.textContent = "Sunucuya bağlanılamadı. Sunucunun çalıştığını kontrol et.";
+  }finally{
+    button.disabled = false;
+  }
+}
+
+function updateAccountInfo(){
+  const savedUser = localStorage.getItem("vatsky_user");
+  const info = document.getElementById("accountInfo");
+
+  if(savedUser){
+    try{
+      const user = JSON.parse(savedUser);
+      info.textContent = "Pilot ID: " + user.pilotId;
+    }catch(error){
+      info.textContent = "";
+    }
+  }
+}
+
+updateAccountInfo();
+
+modal.addEventListener("click", function(event){
+  if(event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape") closeModal();
+});
+</script>
+
+</body>
+</html>

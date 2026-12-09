@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VATSky | Üyelik Kaydı</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 35px 15px;
+  background: #071629;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.panel {
+  max-width: 470px;
+  margin: auto;
+  padding: 30px;
+  background: #102b47;
+  border: 1px solid #24415e;
+  border-radius: 16px;
+}
+h1 { text-align: center; color: #42c8f5; }
+.subtitle { text-align: center; color: #b5c8dc; }
+label { display: block; margin: 16px 0 7px; }
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #45617c;
+  border-radius: 8px;
+  background: #071629;
+  color: white;
+  font-size: 15px;
+}
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #28b9e8;
+  color: #071629;
+  font-weight: bold;
+  cursor: pointer;
+}
+.note { color: #a9bfd4; font-size: 12px; line-height: 1.5; }
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #071629;
+  text-align: center;
+}
+a { color: #42c8f5; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>✈ VATSKY</h1>
+  <p class="subtitle">Virtual Aviation Network</p>
+
+  <form id="registerForm">
+    <label>Ad</label>
+    <input id="firstName" required maxlength="40" placeholder="Ad">
+
+    <label>Soyad</label>
+    <input id="lastName" required maxlength="40" placeholder="Soyad">
+
+    <label>Pilot takma adı</label>
+    <input id="nickname" required maxlength="30" placeholder="Takma ad">
+
+    <label>E-posta</label>
+    <input id="email" type="email" required placeholder="E-posta adresi">
+
+    <label>Şifre</label>
+    <input id="password" type="password" required minlength="8"
+      placeholder="En az 8 karakter">
+
+    <label>Callsign</label>
+    <input id="callsign" required minlength="3" maxlength="10"
+      pattern="[A-Za-z0-9]+" placeholder="Örn: THY945">
+
+    <label>Üyelik türü</label>
+    <select id="role">
+      <option value="Pilot">Pilot</option>
+      <option value="ATC">ATC</option>
+    </select>
+
+    <button type="submit">ÜYELİK OLUŞTUR</button>
+  </form>
+
+  <div id="result">
+    <h2>Hoş geldin!</h2>
+    <p>VATSky üyelik numaran:</p>
+    <h2 id="newId"></h2>
+    <p id="welcome"></p>
+    <a href="profile.html">Profilimi görüntüle</a>
+  </div>
+
+  <p class="note">
+    Geliştirme prototipidir. Bilgiler yalnızca bu tarayıcıda
+    geçici olarak tutulur. Gerçek şifre veya kişisel bilgi girmeyin.
+    Gerçek üyelik sistemi henüz etkin değildir.
+  </p>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit",
+function(event) {
+  event.preventDefault();
+
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const nickname = document.getElementById("nickname").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const callsign = document.getElementById("callsign").value.trim().toUpperCase();
+  const role = document.getElementById("role").value;
+
+  const pilotId = "VS" + Math.floor(100000 + Math.random() * 900000);
+
+  const profile = {
+    firstName, lastName, nickname, email,
+    callsign, role, pilotId,
+    hours: 0, xp: 0
+  };
+
+  localStorage.setItem("vatsky_demo_profile", JSON.stringify(profile));
+
+  document.getElementById("newId").textContent = pilotId;
+  document.getElementById("welcome").textContent =
+    firstName + " " + lastName + " | " + nickname;
+
+  document.getElementById("result").style.display = "block";
+});
+</script>
+</body>
+</html>
