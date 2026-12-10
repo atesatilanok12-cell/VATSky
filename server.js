@@ -66,6 +66,20 @@ app.get("/google8a0bdfdbddc74a86.html", (req, res) => {
     );
 });
 
+// GOOGLE ROBOTS.TXT
+app.get("/robots.txt", (req, res) => {
+    res.type("text/plain").sendFile(
+        path.join(__dirname, "robots.txt")
+    );
+});
+
+// GOOGLE SITEMAP.XML
+app.get("/sitemap.xml", (req, res) => {
+    res.type("application/xml").sendFile(
+        path.join(__dirname, "sitemap.xml")
+    );
+});
+
 // ANA SAYFA
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
