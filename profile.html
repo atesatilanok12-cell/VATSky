@@ -4,466 +4,686 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VATSky | Pilot Profile</title>
+<title>VATSky | Pilot Profilim</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263d58}
-.logo{font-size:27px;font-weight:bold;color:#40c8f5}
-a{color:#40c8f5;text-decoration:none}
-main{max-width:1050px;margin:35px auto;padding:15px}
-.panel{background:#102944;border:1px solid #294561;border-radius:14px;padding:24px;margin-bottom:20px}
-h1,h2,h3{margin-top:0}
-.muted{color:#9db4ca}
-.small{font-size:13px;color:#9db4ca}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}
-.stat{background:#081a2e;padding:18px;border-radius:10px;color:#9db4ca}
-.stat strong{display:block;color:#40c8f5;font-size:23px;margin-top:10px}
-.rank-area{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
-.epaulette{width:125px;height:155px;background:linear-gradient(145deg,#173b60,#07172a);border:2px solid #52718d;border-radius:18px 18px 12px 12px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:15px;gap:9px;box-shadow:0 8px 25px #0005}
-.star{font-size:24px;color:#ffd45b;letter-spacing:5px}
-.stripes{display:flex;flex-direction:column;gap:7px;width:100%;align-items:center}
-.stripe{height:6px;width:85%;background:linear-gradient(90deg,#bd8730,#ffe08a,#bd8730);border-radius:4px}
-.rank-name{font-size:25px;color:#ffd45b;font-weight:bold}
-.bar{height:12px;background:#061629;border-radius:10px;overflow:hidden}
-#progress{height:100%;width:0;background:#40c8f5;transition:width .3s}
-.rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
-.rank-card{background:#081a2e;border:1px solid #294561;padding:14px;border-radius:10px;text-align:center}
-.rank-card.active{border:2px solid #40c8f5;background:#123657}
-.mini{font-size:25px;margin:8px;color:#ffd45b}
-.badge{display:inline-block;background:#081a2e;border:1px solid #31516d;padding:12px;border-radius:9px;margin:5px}
-input,select{width:100%;padding:12px;margin:7px 0 15px;background:#081a2e;color:white;border:1px solid #31516d;border-radius:8px}
-label{color:#b8cce0;font-size:14px}
-button{background:#087ebd;color:white;border:0;border-radius:8px;padding:12px 17px;cursor:pointer;font-weight:bold;margin:3px}
-button:hover{background:#0799e8}
-button.secondary{background:#294561}
-button.danger{background:#8c303b}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid #294561}
-th{color:#40c8f5;font-size:13px}
-td{font-size:14px}
-.status{color:#55d99a}
-.notice{background:#081a2e;border:1px solid #31516d;border-radius:9px;padding:12px;color:#9db4ca;font-size:13px;line-height:1.5}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hidden{display:none}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+header{background:#0b1d34;border-bottom:1px solid #183653;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:bold;color:#43d9ff}
+nav{display:flex;gap:15px;align-items:center}
+a,button{color:#fff;text-decoration:none}
+button{background:#13a8d0;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:hover{background:#087fa5}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#203a55}
+.danger{background:#a83248}
+main{max-width:1150px;margin:35px auto;padding:0 20px}
+h1{margin-bottom:8px}
+h2{margin-top:0}
+.muted{color:#9bb0c6;line-height:1.6}
+.card{background:#0e223b;border:1px solid #1c3c5b;border-radius:14px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.stat{background:#102c49;border-radius:12px;padding:18px}
+.stat strong{display:block;font-size:27px;color:#43d9ff;margin-top:10px;overflow-wrap:anywhere}
+input{width:100%;padding:12px;margin:7px 0 15px;background:#071426;border:1px solid #294968;border-radius:8px;color:#fff}
+label{color:#b8cee1}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #29415b}
+th{color:#43d9ff}
+.tablewrap{overflow-x:auto}
+.notice{background:#173b4e;padding:14px;border-radius:9px;color:#bcefff}
+.error{background:#512333;padding:14px;border-radius:9px;color:#ffb3c0}
+.success{background:#173e36;padding:14px;border-radius:9px;color:#a5f0cb}
+.rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rank-item{display:flex;align-items:center;gap:13px;background:#102c49;border:1px solid #294968;border-radius:12px;padding:13px}
+.rank-item.unlocked{border-color:#2588ad;background:#12334d}
+.rank-item.current{box-shadow:0 0 0 2px #43d9ff}
+.rank-icon{width:65px;height:65px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.rank-icon svg{width:100%;height:100%;overflow:visible}
+.rank-info{min-width:0}
+.rank-name{font-weight:bold;color:#fff;margin-bottom:6px}
+.rank-hours{font-size:13px;color:#9bb0c6}
+.rank-state{font-size:12px;color:#43d9ff;margin-top:5px}
+.current-rank{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#102e4a,#0b1d34);border:1px solid #276080;border-radius:13px;padding:18px;margin-bottom:18px}
+.current-rank .rank-icon{width:105px;height:105px}
+.current-rank h3{margin:0 0 7px;color:#43d9ff;font-size:21px}
+.plan{background:#102c49;border:1px solid #294968;border-radius:11px;padding:16px;margin:12px 0}
+.planhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plan-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.plan-actions input{max-width:180px;margin:0}
+.status{color:#43d9ff;font-weight:bold}
+.small{font-size:13px;color:#9bb0c6}
 @media(max-width:600px){
-header{padding:17px 5%}
-.logo{font-size:22px}
-.panel{padding:17px}
-main{margin:20px auto}
-.grid2{grid-template-columns:1fr}
+header{padding:15px}
+main{padding:0 13px}
+.card{padding:16px}
+th,td{padding:9px;font-size:13px}
+.current-rank .rank-icon{width:85px;height:85px}
 }
 </style>
 </head>
 
 <body>
+
 <header>
-<div class="logo">✈ VATSKY</div>
-<a href="index.html">Ana Sayfa</a>
+    <div class="logo">✈ VATSky</div>
+    <nav>
+        <a href="/">Ana Sayfa</a>
+        <button class="secondary" onclick="logout()">Çıkış Yap</button>
+    </nav>
 </header>
 
 <main>
+    <h1>Pilot Profilim</h1>
+    <p class="muted">VATSky pilot kariyer merkezine hoş geldin.</p>
 
-<section class="panel">
-<p class="small">VATSKY VIRTUAL AVIATION NETWORK</p>
-<h1>Pilot Profili</h1>
-<h2 id="pilotName">VATSky Pilotu</h2>
-<p class="muted">Pilot ID: <strong id="pilotId">-</strong></p>
-<p class="muted">Callsign: <strong id="callsign">-</strong></p>
-<p class="muted">Üyelik: <strong id="role">Pilot</strong></p>
-<div class="actions">
-<button id="editToggle">✎ Profili Düzenle</button>
-<button class="secondary" id="backupButton">Verilerimi Yedekle</button>
-</div>
-</section>
+    <div id="message" class="notice">Profil bilgileri yükleniyor...</div>
 
-<section class="panel hidden" id="editPanel">
-<h2>Profil Bilgilerini Düzenle</h2>
-<form id="profileForm">
-<label>Ad Soyad</label>
-<input id="editName" maxlength="60" required>
-<label>Pilot ID</label>
-<input id="editId" maxlength="30">
-<label>Callsign</label>
-<input id="editCallsign" maxlength="20">
-<label>Üyelik rolü</label>
-<select id="editRole">
-<option value="Pilot">Pilot</option>
-<option value="Öğrenci Pilot">Öğrenci Pilot</option>
-<option value="Yönetici">Yönetici</option>
-</select>
-<button type="submit">Profili Kaydet</button>
-<button type="button" class="secondary" id="cancelEdit">İptal</button>
-</form>
-</section>
+    <section class="card">
+        <h2>Pilot Bilgileri</h2>
+        <div class="grid">
+            <div class="stat">Pilot ID<strong id="pilotId">-</strong></div>
+            <div class="stat">Kullanıcı adı<strong id="username">-</strong></div>
+            <div class="stat">Yetki<strong id="role">-</strong></div>
+            <div class="stat">Callsign<strong id="callsignDisplay">-</strong></div>
+        </div>
+    </section>
 
-<section class="panel">
-<h2>✈ Pilot Kariyeri</h2>
-<div class="rank-area">
-<div class="epaulette">
-<div class="star" id="stars">✈</div>
-<div class="stripes" id="stripes"></div>
-</div>
-<div>
-<p class="small">MEVCUT PİLOT RÜTBESİ</p>
-<div class="rank-name" id="rankName">Trainee</div>
-<p class="muted" id="rankDescription"></p>
-<strong id="xp">0 XP</strong>
-</div>
-</div>
-<h3 style="margin-top:25px">Kariyer İlerlemesi</h3>
-<div class="bar"><div id="progress"></div></div>
-<p class="muted" id="nextRank"></p>
-</section>
+    <section class="card">
+        <h2>Profilini Düzenle</h2>
+        <form id="profileForm">
+            <label>Ad Soyad</label>
+            <input id="fullName" maxlength="60" placeholder="Adın ve soyadın">
 
-<section class="panel">
-<h2>📊 Uçuş İstatistikleri</h2>
-<div class="stats">
-<div class="stat">Uçuş Saati<strong id="flightHours">0 saat</strong></div>
-<div class="stat">Toplam XP<strong id="statXP">0 XP</strong></div>
-<div class="stat">Tamamlanan Uçuş<strong id="flightCount">0</strong></div>
-<div class="stat">Pilot Seviyesi<strong id="level">1</strong></div>
-</div>
-</section>
+            <label>Callsign</label>
+            <input id="callsign" maxlength="15" placeholder="Örn: THY123">
 
-<section class="panel">
-<h2>🏅 VATSky Rütbe Sistemi</h2>
-<div class="rank-list" id="rankList"></div>
-</section>
+            <button type="submit">Profili Kaydet</button>
+        </form>
+    </section>
 
-<section class="panel">
-<h2>🎖 Pilot Başarı Rozetleri</h2>
-<div id="badges"></div>
-</section>
+    <section class="card">
+        <h2>Pilot Kariyerim</h2>
 
-<section class="panel">
-<h2>🛫 Yeni Uçuş Kaydet</h2>
-<p class="notice">Tamamladığın uçuşun bilgilerini gir. Uçuş süresine göre XP kazanırsın. Bu sürümde uçuşlar kullanıcı tarafından girilir; otomatik IVAO doğrulaması yapılmaz.</p>
-<form id="flightForm">
-<label>Uçuş numarası / Callsign</label>
-<input id="flightNumber" placeholder="Örn: VSK101" maxlength="20" required>
+        <div class="grid">
+            <div class="stat">Toplam Uçuş<strong id="flightCount">0</strong></div>
+            <div class="stat">Uçuş Saati<strong id="flightHours">0</strong></div>
+            <div class="stat">Toplam XP<strong id="totalXp">0</strong></div>
+            <div class="stat">Rütbem<strong id="rank">Yeni Pilot</strong></div>
+        </div>
 
-<div class="grid2">
-<div>
-<label>Kalkış havalimanı (ICAO)</label>
-<input id="departure" placeholder="LTFM" maxlength="4" minlength="4" required>
-</div>
-<div>
-<label>Varış havalimanı (ICAO)</label>
-<input id="arrival" placeholder="LTAC" maxlength="4" minlength="4" required>
-</div>
-</div>
+        <div style="margin-top:20px">
+            <div class="current-rank">
+                <div class="rank-icon" id="currentRankIcon"></div>
+                <div>
+                    <h3 id="currentRankName">Yeni Pilot</h3>
+                    <div class="muted" id="currentRankDescription">VATSky kariyerine hoş geldin!</div>
+                </div>
+            </div>
+            <p class="muted" id="nextRank">Bir sonraki rütbe: 5 saat</p>
+        </div>
+    </section>
 
-<label>Uçuş süresi (dakika)</label>
-<input id="duration" type="number" min="1" max="1440" placeholder="Örn: 90" required>
+    <section class="card">
+        <h2>VATSky Rütbe Sistemi</h2>
+        <p class="muted">Uçuş saatlerini artır, yeni rütbelerin kilidini aç!</p>
+        <div class="rank-list" id="rankList"></div>
+    </section>
 
-<button type="submit">✈ Uçuşu Kaydet</button>
-<p id="formMessage" class="small"></p>
-</form>
-</section>
+    <section class="card">
+        <h2>Yeni Uçuş Planı Oluştur</h2>
+        <p class="muted">Uçuş bilgilerini girerek VATSky uçuş planını oluştur.</p>
 
-<section class="panel">
-<h2>📋 Uçuş Geçmişi</h2>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Uçuş</th>
-<th>Kalkış</th>
-<th>Varış</th>
-<th>Süre</th>
-<th>XP</th>
-<th>İşlem</th>
-</tr>
-</thead>
-<tbody id="flightHistory"></tbody>
-</table>
-</div>
-<p id="emptyMessage" class="muted"></p>
-</section>
+        <form id="planForm">
+            <div class="formgrid">
+                <div>
+                    <label>Callsign</label>
+                    <input id="planCallsign" required maxlength="15" placeholder="THY123">
+                </div>
 
-<section class="panel">
-<h2>⚙ Veri Yönetimi</h2>
-<p class="notice">Profil ve uçuş kayıtların bu tarayıcıda saklanır. Tarayıcı verilerini silersen kayıtların kaybolabilir. Düzenli olarak yedek al.</p>
-<div class="actions">
-<button id="backupButton2">Verileri Yedekle</button>
-<button class="secondary" id="restoreButton">Yedek Dosyası Yükle</button>
-<input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
-</div>
-</section>
+                <div>
+                    <label>Uçak Tipi</label>
+                    <input id="planAircraft" required maxlength="60" placeholder="Airbus A320">
+                </div>
 
+                <div>
+                    <label>Kalkış ICAO</label>
+                    <input id="planDeparture" required maxlength="4" placeholder="LTFM">
+                </div>
+
+                <div>
+                    <label>Varış ICAO</label>
+                    <input id="planArrival" required maxlength="4" placeholder="LTAC">
+                </div>
+
+                <div>
+                    <label>Uçuş Seviyesi (feet)</label>
+                    <input id="planAltitude" type="number" min="0" max="60000" value="35000">
+                </div>
+
+                <div>
+                    <label>Uçuş Rotası</label>
+                    <input id="planRoute" maxlength="500" placeholder="Örn: TURNA UL607">
+                </div>
+            </div>
+
+            <button type="submit">Uçuş Planını Oluştur</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Uçuş Planlarım</h2>
+        <div id="planList">
+            <p class="muted">Uçuş planları yükleniyor...</p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Onaylanmış Uçuş Geçmişim</h2>
+
+        <div class="tablewrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Uçuş</th>
+                        <th>Rota</th>
+                        <th>Uçak</th>
+                        <th>Süre</th>
+                        <th>XP</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody id="flightHistory">
+                    <tr><td colspan="6">Uçuşlar yükleniyor...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 </main>
 
 <script>
-const STORAGE_PROFILE="vatsky_demo_profile";
-const STORAGE_XP="vatsky_xp";
-const STORAGE_FLIGHTS="vatsky_flights";
+const token=localStorage.getItem("vatsky_token");
+
+if(!token){
+    window.location.href="/";
+}
+
+let pilotData=null;
+let flightsData=[];
+let plansData=[];
+
+/* GERÇEK HAVAYOLU APOLETİ TARZINDA RÜTBE GÖRSELLERİ */
+
+function makeBadge(type){
+
+    const designs={
+        beginner:{stripes:0,stars:0},
+        student:{stripes:1,stars:0},
+        private:{stripes:2,stars:0},
+        commercial:{stripes:3,stars:0},
+        captain:{stripes:4,stars:0},
+        senior:{stripes:4,stars:1},
+        legend:{stripes:4,stars:2}
+    };
+
+    const d=designs[type]||designs.beginner;
+
+    let stripes="";
+
+    for(let i=0;i<d.stripes;i++){
+        stripes+=`
+            <rect x="20" y="${39+i*10}" width="60" height="5"
+                rx="2" fill="url(#gold-${type})"/>
+        `;
+    }
+
+    let stars="";
+
+    if(d.stars===1){
+        stars=`
+            <text x="50" y="31" text-anchor="middle"
+                font-size="17" fill="#f5cf70">★</text>
+        `;
+    }
+
+    if(d.stars===2){
+        stars=`
+            <text x="40" y="31" text-anchor="middle"
+                font-size="16" fill="#f5cf70">★</text>
+            <text x="60" y="31" text-anchor="middle"
+                font-size="16" fill="#f5cf70">★</text>
+        `;
+    }
+
+    return `
+    <svg viewBox="0 0 100 110"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+            <linearGradient id="gold-${type}" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff2bd"/>
+                <stop offset="45%" stop-color="#e0b64f"/>
+                <stop offset="100%" stop-color="#a87520"/>
+            </linearGradient>
+
+            <linearGradient id="fabric-${type}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#303d4d"/>
+                <stop offset="50%" stop-color="#090e16"/>
+                <stop offset="100%" stop-color="#1c2939"/>
+            </linearGradient>
+        </defs>
+
+        <!-- Siyah apolet kumaşı -->
+        <path d="M16 15 Q50 2 84 15 L84 82 Q50 105 16 82 Z"
+            fill="url(#fabric-${type})"
+            stroke="#8995a3"
+            stroke-width="2"/>
+
+        <!-- Kumaş kenar dikişleri -->
+        <path d="M21 20 Q50 9 79 20 L79 78 Q50 96 21 78 Z"
+            fill="none"
+            stroke="#526071"
+            stroke-width="1.5"/>
+
+        <!-- Kıdem yıldızları -->
+        ${stars}
+
+        <!-- Altın rütbe şeritleri -->
+        ${stripes}
+
+        <!-- Apolet alt dikişi -->
+        <path d="M16 82 Q50 105 84 82"
+            fill="none"
+            stroke="#8995a3"
+            stroke-width="2"/>
+
+    </svg>`;
+}
 
 const ranks=[
-{xp:0,name:"Trainee",stars:0,stripes:1,desc:"Kariyerine yeni başladı."},
-{xp:100,name:"Student Pilot",stars:0,stripes:2,desc:"Öğrenci pilot."},
-{xp:300,name:"Junior Pilot",stars:1,stripes:2,desc:"İlk deneyimlerini kazandı."},
-{xp:600,name:"First Officer",stars:1,stripes:3,desc:"Birinci pilot."},
-{xp:1000,name:"Senior First Officer",stars:2,stripes:3,desc:"Deneyimli ikinci pilot."},
-{xp:1500,name:"Captain",stars:3,stripes:4,desc:"Kaptan pilot."},
-{xp:2500,name:"Senior Captain",stars:4,stripes:4,desc:"Kıdemli kaptan pilot."}
+    {
+        name:"Yeni Pilot",
+        hours:0,
+        type:"beginner",
+        description:"VATSky kariyerine hoş geldin."
+    },
+    {
+        name:"Öğrenci Pilot",
+        hours:5,
+        type:"student",
+        description:"İlk pilotluk deneyimlerini kazanıyorsun."
+    },
+    {
+        name:"Özel Pilot",
+        hours:15,
+        type:"private",
+        description:"İki şeritli apolet seviyesine ulaştın."
+    },
+    {
+        name:"Ticari Pilot",
+        hours:40,
+        type:"commercial",
+        description:"Üç şeritli pilot seviyesine ulaştın."
+    },
+    {
+        name:"Kaptan Pilot",
+        hours:250,
+        type:"captain",
+        description:"Dört altın şeritli kaptan apoletini kazandın."
+    },
+    {
+        name:"Kıdemli Kaptan Pilot",
+        hours:500,
+        type:"senior",
+        description:"Kıdemli kaptan apoletini kazandın."
+    },
+    {
+        name:"Efsane Pilot",
+        hours:1000,
+        type:"legend",
+        description:"VATSky'nin en üst pilot rütbesine ulaştın!"
+    }
 ];
 
-function readJSON(key,fallback){
-try{
-const value=JSON.parse(localStorage.getItem(key));
-return value===null?fallback:value;
-}catch(e){return fallback;}
-}
-
-let profile=readJSON(STORAGE_PROFILE,{});
-if(!profile||typeof profile!=="object")profile={};
-
-let xp=Math.max(0,Number(localStorage.getItem(STORAGE_XP))||0);
-let flights=readJSON(STORAGE_FLIGHTS,[]);
-if(!Array.isArray(flights))flights=[];
-
-function saveProfile(){
-localStorage.setItem(STORAGE_PROFILE,JSON.stringify(profile));
-}
-
-function saveCareer(){
-localStorage.setItem(STORAGE_XP,String(xp));
-}
-
-function saveFlights(){
-localStorage.setItem(STORAGE_FLIGHTS,JSON.stringify(flights));
-}
-
-function getName(){
-return profile.fullName||
-(profile.firstName&&profile.lastName?profile.firstName+" "+profile.lastName:
-profile.name||profile.nickname||"VATSky Pilotu");
-}
-
-function renderProfile(){
-document.getElementById("pilotName").textContent=getName();
-document.getElementById("pilotId").textContent=profile.pilotId||"-";
-document.getElementById("callsign").textContent=profile.callsign||"-";
-document.getElementById("role").textContent=profile.role||"Pilot";
-}
-
-function renderCareer(){
-let current=0;
-ranks.forEach((r,i)=>{if(xp>=r.xp)current=i});
-
-const rank=ranks[current];
-const next=ranks[current+1];
-
-document.getElementById("rankName").textContent=rank.name;
-document.getElementById("rankDescription").textContent=rank.desc;
-document.getElementById("xp").textContent=xp+" XP";
-document.getElementById("statXP").textContent=xp+" XP";
-document.getElementById("level").textContent=current+1;
-document.getElementById("stars").textContent=
-rank.stars?"★".repeat(rank.stars):"✈";
-document.getElementById("stripes").innerHTML=
-Array(rank.stripes).fill('<div class="stripe"></div>').join("");
-
-const progress=next?
-((xp-rank.xp)/(next.xp-rank.xp))*100:100;
-document.getElementById("progress").style.width=Math.min(100,progress)+"%";
-document.getElementById("nextRank").textContent=
-next?"Sonraki rütbe: "+next.name+" • "+next.xp+" XP":"En yüksek rütbeye ulaştın!";
-
-document.getElementById("rankList").innerHTML=ranks.map((r,i)=>`
-<div class="rank-card ${i===current?"active":""}">
-<div class="mini">${r.stars?"★".repeat(r.stars):"✈"}</div>
-<strong>${r.name}</strong>
-<p class="muted">${r.xp} XP</p>
-</div>`).join("");
-
-const badges=[];
-if(flights.length>=1)badges.push("✈ İlk Uçuş");
-if(flights.length>=5)badges.push("🛫 5 Uçuş");
-if(flights.length>=10)badges.push("🏅 10 Uçuş");
-if(xp>=300)badges.push("⭐ Junior Pilot");
-if(xp>=1000)badges.push("👨‍✈️ Deneyimli Pilot");
-if(xp>=1500)badges.push("👑 Kaptan");
-if(xp>=2500)badges.push("🏆 Kıdemli Kaptan");
-
-document.getElementById("badges").innerHTML=badges.length?
-badges.map(b=>`<span class="badge">${b}</span>`).join(""):
-'<p class="muted">Henüz rozet kazanılmadı.</p>';
-}
-
-function renderFlights(){
-const tbody=document.getElementById("flightHistory");
-const empty=document.getElementById("emptyMessage");
-
-if(!flights.length){
-tbody.innerHTML="";
-empty.textContent="Henüz uçuş kaydı yok. İlk uçuşunu yukarıdan ekleyebilirsin.";
-}else{
-empty.textContent="";
-tbody.innerHTML=flights.slice().reverse().map(f=>`
-<tr>
-<td><strong>${escapeHTML(f.number)}</strong></td>
-<td>${escapeHTML(f.from)}</td>
-<td>${escapeHTML(f.to)}</td>
-<td>${Number(f.duration)} dk</td>
-<td>+${Number(f.xp)} XP</td>
-<td><button class="danger delete-flight" data-id="${escapeHTML(f.id)}">Sil</button></td>
-</tr>`).join("");
-}
-
-const total=flights.reduce((sum,f)=>sum+Number(f.duration||0),0);
-document.getElementById("flightHours").textContent=
-Math.floor(total/60)+" saat "+(total%60)+" dk";
-document.getElementById("flightCount").textContent=flights.length;
+function showMessage(text,type="notice"){
+    const el=document.getElementById("message");
+    el.className=type;
+    el.textContent=text;
 }
 
 function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-})[c]);
+    return String(value??"").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
 }
 
-document.getElementById("flightForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-const number=document.getElementById("flightNumber").value.trim().toUpperCase();
-const from=document.getElementById("departure").value.trim().toUpperCase();
-const to=document.getElementById("arrival").value.trim().toUpperCase();
-const duration=Number(document.getElementById("duration").value);
-
-if(!/^[A-Z0-9-]{2,20}$/.test(number)){
-alert("Uçuş numarasını kontrol et.");return;
-}
-if(!/^[A-Z]{4}$/.test(from)||!/^[A-Z]{4}$/.test(to)){
-alert("ICAO havalimanı kodları 4 harf olmalıdır.");return;
-}
-if(from===to){
-alert("Kalkış ve varış havalimanı aynı olamaz.");return;
-}
-if(!Number.isInteger(duration)||duration<1||duration>1440){
-alert("Uçuş süresi 1-1440 dakika arasında olmalıdır.");return;
+function getRank(hours){
+    let current=ranks[0];
+    for(const rank of ranks){
+        if(hours>=rank.hours) current=rank;
+    }
+    return current;
 }
 
-const earnedXP=Math.max(10,Math.round(duration/2));
-flights.push({
-id:Date.now().toString()+"-"+Math.random().toString(36).slice(2,8),
-number,from,to,duration,xp:earnedXP,
-date:new Date().toISOString()
-});
+function renderRanks(hours){
+    const current=getRank(hours);
+    const next=ranks.find(rank=>rank.hours>hours);
 
-xp+=earnedXP;
-saveFlights();
-saveCareer();
-renderAll();
+    document.getElementById("rankList").innerHTML=ranks.map(rank=>{
+        const unlocked=hours>=rank.hours;
+        const isCurrent=rank.name===current.name;
 
-document.getElementById("formMessage").textContent=
-"Uçuş kaydedildi! "+earnedXP+" XP kazandın.";
-this.reset();
-});
+        return `
+            <div class="rank-item ${unlocked?"unlocked":""} ${isCurrent?"current":""}">
+                <div class="rank-icon">${makeBadge(rank.type)}</div>
+                <div class="rank-info">
+                    <div class="rank-name">${escapeHTML(rank.name)}</div>
+                    <div class="rank-hours">${rank.hours} saat gerekli</div>
+                    <div class="rank-state">
+                        ${unlocked?"✓ Kazanıldı":"🔒 Kilitli"}
+                        ${isCurrent?" · Mevcut rütben":""}
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
 
-document.getElementById("flightHistory").addEventListener("click",function(e){
-const button=e.target.closest(".delete-flight");
-if(!button)return;
+    document.getElementById("rank").textContent=current.name;
+    document.getElementById("currentRankName").textContent=current.name;
+    document.getElementById("currentRankDescription").textContent=current.description;
+    document.getElementById("currentRankIcon").innerHTML=makeBadge(current.type);
 
-const id=button.dataset.id;
-const flight=flights.find(f=>String(f.id)===id);
-if(!flight)return;
+    document.getElementById("nextRank").textContent=next
+        ?`Sonraki rütbe: ${next.name} · ${next.hours} saat gerekiyor. Kalan: ${Math.max(0,next.hours-hours).toFixed(1)} saat.`
+        :"Tebrikler! VATSky Efsane Pilot rütbesine ulaştın!";
+}
 
-if(!confirm("Bu uçuşu silmek ve kazanılan XP'yi geri almak istiyor musun?"))return;
+async function api(url,options={}){
+    const response=await fetch(url,{
+        ...options,
+        headers:{
+            "Content-Type":"application/json",
+            "Authorization":"Bearer "+token,
+            ...(options.headers||{})
+        }
+    });
 
-flights=flights.filter(f=>String(f.id)!==id);
-xp=Math.max(0,xp-Number(flight.xp||0));
-saveFlights();
-saveCareer();
-renderAll();
-});
+    const data=await response.json().catch(()=>({}));
 
-document.getElementById("editToggle").addEventListener("click",function(){
-const panel=document.getElementById("editPanel");
-panel.classList.toggle("hidden");
+    if(response.status===401){
+        logout();
+        throw new Error(data.error||"Tekrar giriş yapmalısın.");
+    }
 
-document.getElementById("editName").value=getName();
-document.getElementById("editId").value=profile.pilotId||"";
-document.getElementById("editCallsign").value=profile.callsign||"";
-document.getElementById("editRole").value=profile.role||"Pilot";
-});
+    if(!response.ok){
+        throw new Error(data.error||data.message||"Bir hata oluştu.");
+    }
 
-document.getElementById("cancelEdit").addEventListener("click",()=>{
-document.getElementById("editPanel").classList.add("hidden");
-});
+    return data;
+}
 
-document.getElementById("profileForm").addEventListener("submit",function(e){
-e.preventDefault();
-profile.fullName=document.getElementById("editName").value.trim();
-profile.pilotId=document.getElementById("editId").value.trim();
-profile.callsign=document.getElementById("editCallsign").value.trim().toUpperCase();
-profile.role=document.getElementById("editRole").value;
-saveProfile();
-renderProfile();
-document.getElementById("editPanel").classList.add("hidden");
-});
+async function loadProfile(){
+    try{
+        const data=await api("/api/me");
 
-function downloadBackup(){
-const data={
-profile:profile,
-xp:xp,
-flights:flights,
-backupDate:new Date().toISOString()
+        pilotData=data.pilot||{};
+        flightsData=Array.isArray(data.flights)?data.flights:[];
+
+        const stats=data.stats||{};
+        const hours=Number(stats.hours)||0;
+
+        document.getElementById("pilotId").textContent=pilotData.pilot_id||"-";
+        document.getElementById("username").textContent=pilotData.username||"-";
+        document.getElementById("role").textContent=pilotData.role||"Pilot";
+        document.getElementById("callsignDisplay").textContent=pilotData.callsign||"-";
+
+        document.getElementById("fullName").value=pilotData.full_name||"";
+        document.getElementById("callsign").value=pilotData.callsign||"";
+        document.getElementById("planCallsign").value=pilotData.callsign||"";
+
+        document.getElementById("flightCount").textContent=Number(stats.flights)||0;
+        document.getElementById("flightHours").textContent=hours.toFixed(1);
+        document.getElementById("totalXp").textContent=Number(stats.xp)||0;
+
+        renderRanks(hours);
+        renderFlights();
+
+        showMessage("Pilot profilin başarıyla yüklendi.","success");
+    }catch(error){
+        showMessage(error.message,"error");
+    }
+}
+
+function renderFlights(){
+    const tbody=document.getElementById("flightHistory");
+
+    if(!flightsData.length){
+        tbody.innerHTML='<tr><td colspan="6">Henüz onaylanmış uçuş kaydı bulunmuyor.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML=flightsData.map(flight=>`
+        <tr>
+            <td>${escapeHTML(flight.callsign||"-")}</td>
+            <td>${escapeHTML(flight.departure||"-")} → ${escapeHTML(flight.arrival||"-")}</td>
+            <td>${escapeHTML(flight.aircraft||"-")}</td>
+            <td>${escapeHTML(flight.duration||0)} dk</td>
+            <td>${escapeHTML(flight.xp||0)}</td>
+            <td>
+                <button class="danger" onclick="deleteFlight('${escapeHTML(flight.id)}')">Sil</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+/* UÇUŞ PLANLARI */
+
+const planStatuses={
+    planned:"Planlandı",
+    active:"Uçuş Devam Ediyor",
+    pending_review:"Onay Bekliyor",
+    cancelled:"İptal Edildi"
 };
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="vatsky-yedek.json";
-a.click();
-URL.revokeObjectURL(url);
+
+async function loadPlans(){
+    try{
+        const data=await api("/api/flight-plans");
+        plansData=Array.isArray(data.plans)?data.plans:[];
+        renderPlans();
+    }catch(error){
+        document.getElementById("planList").textContent=error.message;
+    }
 }
 
-document.getElementById("backupButton").addEventListener("click",downloadBackup);
-document.getElementById("backupButton2").addEventListener("click",downloadBackup);
+function renderPlans(){
+    const container=document.getElementById("planList");
 
-document.getElementById("restoreButton").addEventListener("click",()=>{
-document.getElementById("restoreFile").click();
+    if(!plansData.length){
+        container.innerHTML='<p class="muted">Henüz uçuş planın bulunmuyor.</p>';
+        return;
+    }
+
+    container.innerHTML=plansData.map(plan=>{
+        const status=planStatuses[plan.status]||plan.status||"Bilinmiyor";
+        const id=escapeHTML(plan.id);
+        const altitude=Number(plan.planned_altitude??plan.plannedAltitude)||0;
+
+        let actions="";
+
+        if(plan.status==="planned"){
+            actions=`
+                <div class="plan-actions">
+                    <button onclick="startPlan('${id}')">Uçuşu Başlat</button>
+                    <button class="danger" onclick="cancelPlan('${id}')">Planı İptal Et</button>
+                </div>`;
+        }
+
+        if(plan.status==="active"){
+            actions=`
+                <div class="plan-actions">
+                    <input type="number" id="duration-${id}" min="1" max="1440" placeholder="Süre (dakika)">
+                    <button onclick="completePlan('${id}')">Uçuşu Tamamla</button>
+                </div>`;
+        }
+
+        return `
+            <div class="plan">
+                <div class="planhead">
+                    <strong>${escapeHTML(plan.callsign||"-")} | ${escapeHTML(plan.aircraft||"-")}</strong>
+                    <span class="status">${escapeHTML(status)}</span>
+                </div>
+                <p class="muted">${escapeHTML(plan.departure||"-")} → ${escapeHTML(plan.arrival||"-")}</p>
+                <p class="small">Uçuş seviyesi: ${escapeHTML(altitude)} ft</p>
+                <p class="small">Rota: ${escapeHTML(plan.route||"-")}</p>
+                ${actions}
+            </div>
+        `;
+    }).join("");
+}
+
+document.getElementById("profileForm").addEventListener("submit",async event=>{
+    event.preventDefault();
+
+    try{
+        await api("/api/me",{
+            method:"PUT",
+            body:JSON.stringify({
+                fullName:document.getElementById("fullName").value,
+                callsign:document.getElementById("callsign").value
+            })
+        });
+
+        showMessage("Profil bilgilerin kaydedildi.","success");
+        await loadProfile();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
 });
 
-document.getElementById("restoreFile").addEventListener("change",function(){
-const file=this.files[0];
-if(!file)return;
+document.getElementById("planForm").addEventListener("submit",async event=>{
+    event.preventDefault();
 
-const reader=new FileReader();
-reader.onload=()=>{
-try{
-const data=JSON.parse(reader.result);
-if(!data||typeof data!=="object"||!Array.isArray(data.flights)||!Number.isFinite(Number(data.xp)))throw new Error();
+    const departure=document.getElementById("planDeparture").value.trim().toUpperCase();
+    const arrival=document.getElementById("planArrival").value.trim().toUpperCase();
 
-if(!confirm("Mevcut profil ve uçuş verileri yedek dosyasındaki verilerle değiştirilsin mi?"))return;
+    if(!/^[A-Z]{4}$/.test(departure)||!/^[A-Z]{4}$/.test(arrival)){
+        showMessage("Kalkış ve varış ICAO kodları 4 harf olmalıdır.","error");
+        return;
+    }
 
-profile=data.profile&&typeof data.profile==="object"?data.profile:{};
-flights=data.flights;
-xp=Math.max(0,Number(data.xp));
-saveProfile();
-saveFlights();
-saveCareer();
-renderAll();
-alert("Yedek başarıyla yüklendi.");
-}catch(error){
-alert("Yedek dosyası okunamadı veya geçersiz.");
-}
-};
-reader.readAsText(file);
-this.value="";
+    try{
+        await api("/api/flight-plans",{
+            method:"POST",
+            body:JSON.stringify({
+                callsign:document.getElementById("planCallsign").value.trim().toUpperCase(),
+                aircraft:document.getElementById("planAircraft").value.trim(),
+                departure,
+                arrival,
+                route:document.getElementById("planRoute").value.trim(),
+                plannedAltitude:Number(document.getElementById("planAltitude").value)
+            })
+        });
+
+        document.getElementById("planForm").reset();
+        document.getElementById("planAltitude").value=35000;
+        document.getElementById("planCallsign").value=pilotData?.callsign||"";
+
+        showMessage("Uçuş planın başarıyla oluşturuldu.","success");
+        await loadPlans();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
 });
 
-function renderAll(){
-renderProfile();
-renderCareer();
-renderFlights();
+async function startPlan(id){
+    if(!confirm("Bu uçuşu başlatmak istiyor musun?"))return;
+
+    try{
+        await api("/api/flight-plans/"+encodeURIComponent(id)+"/start",{method:"POST"});
+        showMessage("Uçuş başlatıldı.","success");
+        await loadPlans();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
 }
 
-renderAll();
+async function cancelPlan(id){
+    if(!confirm("Bu uçuş planını iptal etmek istiyor musun?"))return;
+
+    try{
+        await api("/api/flight-plans/"+encodeURIComponent(id)+"/cancel",{method:"POST"});
+        showMessage("Uçuş planı iptal edildi.","success");
+        await loadPlans();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
+}
+
+async function completePlan(id){
+    const input=document.getElementById("duration-"+id);
+    const duration=Number(input?.value);
+
+    if(!Number.isInteger(duration)||duration<1||duration>1440){
+        showMessage("Uçuş süresini 1 ile 1440 dakika arasında gir.","error");
+        return;
+    }
+
+    if(!confirm("Uçuşu tamamlayıp incelemeye göndermek istiyor musun?"))return;
+
+    try{
+        await api("/api/flight-plans/"+encodeURIComponent(id)+"/complete",{
+            method:"POST",
+            body:JSON.stringify({duration})
+        });
+
+        showMessage("Uçuşun incelemeye gönderildi. Onaylanana kadar XP ve uçuş saati kazanılmaz.","success");
+        await loadPlans();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
+}
+
+async function deleteFlight(id){
+    if(!confirm("Bu uçuşu silmek istediğine emin misin?"))return;
+
+    try{
+        await api("/api/flights/"+encodeURIComponent(id),{method:"DELETE"});
+        showMessage("Uçuş silindi.","success");
+        await loadProfile();
+    }catch(error){
+        showMessage(error.message,"error");
+    }
+}
+
+async function logout(){
+    try{
+        await fetch("/api/presence/offline",{
+            method:"POST",
+            headers:{"Authorization":"Bearer "+token}
+        });
+    }catch(error){
+        console.error("Çevrimdışı bildirimi gönderilemedi:",error);
+    }
+
+    localStorage.removeItem("vatsky_token");
+    localStorage.removeItem("vatsky_user");
+    window.location.href="/";
+}
+
+async function initialize(){
+    await loadProfile();
+    await loadPlans();
+}
+
+initialize();
 </script>
+
+<script src="/presence.js"></script>
 </body>
 </html>

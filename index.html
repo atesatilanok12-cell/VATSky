@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -19,6 +18,7 @@ nav a{color:#b9c9dc;text-decoration:none;font-size:14px}
 nav a:hover{color:#39bdf8}
 .btn{display:inline-block;background:#159bd5;color:white;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
 .btn.secondary{background:#183451;border:1px solid #31516e}
+.btn:disabled{opacity:.6;cursor:wait}
 .hero{padding:105px 8% 95px;background:linear-gradient(90deg,rgba(5,17,34,.97),rgba(5,17,34,.68)),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1800&q=85') center/cover}
 .tag{color:#48c5ff;font-size:13px;font-weight:bold;letter-spacing:3px}
 h1{font-size:clamp(38px,6vw,67px);line-height:1.08;max-width:750px;margin:20px 0}
@@ -44,8 +44,6 @@ section{padding:65px 8%}
 .banner{background:#0c2440;border:1px solid #244767;border-radius:15px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .banner p{color:#a8bdd2}
 footer{padding:30px 8%;border-top:1px solid #203653;color:#8196ad;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
-
-/* Giriş ve kayıt penceresi */
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:20;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
 .modal-box{width:100%;max-width:430px;background:#10243d;border:1px solid #31516e;border-radius:14px;padding:30px;position:relative;max-height:90vh;overflow-y:auto}
@@ -73,14 +71,13 @@ section{padding:50px 6%}
 </head>
 
 <body>
-
 <header>
   <div class="logo">VAT<span>SKY</span></div>
   <nav>
     <a href="#anasayfa">Ana Sayfa</a>
     <a href="#sistemler">Sistemler</a>
     <a href="#canli">Canlı Uçuşlar</a>
-    <a href="profile.html">Pilot Profilim</a>
+    <a href="/profile">Pilot Profilim</a>
     <span id="accountInfo"></span>
     <button class="btn secondary" onclick="openModal('login')">Giriş Yap</button>
     <button class="btn" onclick="openModal('register')">Kayıt Ol</button>
@@ -88,7 +85,6 @@ section{padding:50px 6%}
 </header>
 
 <main>
-
 <section class="hero" id="anasayfa">
   <div class="tag">VIRTUAL AVIATION NETWORK</div>
   <h1>Gökyüzünde kendi kariyerini oluştur.</h1>
@@ -102,7 +98,6 @@ section{padding:50px 6%}
 <section id="canli">
   <h2 class="section-title">Canlı Uçuş Trafiği</h2>
   <p class="sub">VATSky canlı uçuş ağı geliştirme aşamasında.</p>
-
   <div class="live-panel">
     <div>
       <div class="tag"><span class="live-dot"></span>VATSKY LIVE</div>
@@ -120,43 +115,37 @@ section{padding:50px 6%}
 <section id="sistemler">
   <h2 class="section-title">VATSky Sistemleri</h2>
   <p class="sub">Birbirine bağlı sanal havacılık deneyimi.</p>
-
   <div class="cards">
     <article class="card">
       <div class="symbol">👨‍✈️</div>
       <h3>Pilot Kariyeri</h3>
       <p>Kişisel profilini yönet, uçuş saatlerini takip et ve yeni rütbelere yüksel.</p>
-      <a href="profile.html">Profili Gör →</a>
+      <a href="/profile">Profili Gör →</a>
     </article>
-
     <article class="card">
       <div class="symbol">🛫</div>
       <h3>Uçuş Sistemi</h3>
       <p>Uçuşlarını kaydet, rotalarını ve uçuş geçmişini takip et.</p>
-      <a href="profile.html">Uçuş Kayıtları →</a>
+      <a href="/profile">Uçuş Kayıtları →</a>
     </article>
-
     <article class="card">
       <div class="symbol">🌐</div>
       <h3>Sanal Havayolları</h3>
       <p>Sanal havayolu organizasyonları ve pilot ekipleri için altyapı.</p>
       <span class="coming">Geliştiriliyor</span>
     </article>
-
     <article class="card">
       <div class="symbol">🏆</div>
       <h3>Liderlik Tablosu</h3>
       <p>Pilotların uçuş saatleri ve kariyer başarılarına göre sıralanması.</p>
       <span class="coming">Geliştiriliyor</span>
     </article>
-
     <article class="card">
       <div class="symbol">📡</div>
       <h3>Canlı Uçuş Haritası</h3>
       <p>VATSky pilotlarının uçuşlarını kendi haritamızda takip edeceğiz.</p>
       <span class="coming">Geliştiriliyor</span>
     </article>
-
     <article class="card">
       <div class="symbol">⚙️</div>
       <h3>Yönetim Paneli</h3>
@@ -175,7 +164,6 @@ section{padding:50px 6%}
     <button class="btn" onclick="openModal('register')">Pilot Ol →</button>
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -183,7 +171,6 @@ section{padding:50px 6%}
   <div>Bağımsız bir sanal havacılık ağıdır.</div>
 </footer>
 
-<!-- Üyelik penceresi -->
 <div class="modal" id="authModal">
   <div class="modal-box">
     <button class="close" onclick="closeModal()">×</button>
@@ -191,38 +178,28 @@ section{padding:50px 6%}
     <div id="registerForm">
       <h2>Pilot Kaydı</h2>
       <p style="color:#a8bdd2;font-size:13px">VATSky pilot topluluğuna katıl.</p>
-
       <label>Kullanıcı adı</label>
       <input id="regUsername" type="text" minlength="3" maxlength="30" placeholder="Kullanıcı adın">
-
       <label>E-posta adresi</label>
       <input id="regEmail" type="email" placeholder="ornek@mail.com">
-
       <label>Şifre (en az 8 karakter)</label>
       <input id="regPassword" type="password" minlength="8" placeholder="Şifren">
-
       <button class="btn" id="registerButton" onclick="registerPilot()">Hesap Oluştur</button>
       <div class="message" id="registerMessage" aria-live="polite"></div>
-
       <div class="switch">Zaten hesabın var mı? <a onclick="showForm('login')">Giriş yap</a></div>
     </div>
 
     <div id="loginForm" style="display:none">
       <h2>Pilot Girişi</h2>
       <p style="color:#a8bdd2;font-size:13px">VATSky hesabına giriş yap.</p>
-
       <label>E-posta adresi</label>
       <input id="loginEmail" type="email" placeholder="ornek@mail.com">
-
       <label>Şifre</label>
       <input id="loginPassword" type="password" placeholder="Şifren">
-
       <button class="btn" id="loginButton" onclick="loginPilot()">Giriş Yap</button>
       <div class="message" id="loginMessage" aria-live="polite"></div>
-
       <div class="switch">Hesabın yok mu? <a onclick="showForm('register')">Kayıt ol</a></div>
     </div>
-
   </div>
 </div>
 
@@ -241,7 +218,6 @@ function closeModal(){
 function showForm(type){
   document.getElementById("registerForm").style.display =
     type === "register" ? "block" : "none";
-
   document.getElementById("loginForm").style.display =
     type === "login" ? "block" : "none";
 }
@@ -299,6 +275,11 @@ async function loginPilot(){
   const message = document.getElementById("loginMessage");
   const button = document.getElementById("loginButton");
 
+  if(!email || !password){
+    message.textContent = "Lütfen e-posta ve şifreni gir.";
+    return;
+  }
+
   button.disabled = true;
   message.textContent = "Giriş yapılıyor...";
 
@@ -320,7 +301,13 @@ async function loginPilot(){
     localStorage.setItem("vatsky_user", JSON.stringify(data.pilot));
 
     updateAccountInfo();
-    message.textContent = "Giriş başarılı! Hoş geldin, " + data.pilot.username + ".";
+
+    message.textContent = "Giriş başarılı! Profiline yönlendiriliyorsun...";
+
+    setTimeout(function(){
+      closeModal();
+      window.location.href = "/profile";
+    }, 700);
 
   }catch(error){
     message.textContent = "Sunucuya bağlanılamadı. Sunucunun çalıştığını kontrol et.";
@@ -354,5 +341,6 @@ document.addEventListener("keydown", function(event){
 });
 </script>
 
+<script src="/presence.js"></script>
 </body>
 </html>

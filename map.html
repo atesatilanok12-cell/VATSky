@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VATSky | Global Radar</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081321;color:#e8f2ff;font-family:Arial,sans-serif}
+header{height:66px;background:#0b1c30;border-bottom:1px solid #193650;padding:0 25px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#4acaff}
+.logo span{font-size:10px;color:#829bb4;display:block;letter-spacing:3px;margin-top:3px}
+nav{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:#b9cce0;text-decoration:none;font-size:13px}
+nav a:hover{color:#48c9ff}
+.network{font-size:11px;color:#55e3a0;letter-spacing:1px}
+.network:before{content:"";display:inline-block;width:8px;height:8px;background:#35db91;border-radius:50%;margin-right:7px}
+main{padding:22px;max-width:1800px;margin:auto}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:17px}
+.heading h1{font-size:23px;margin:0}
+.heading p{font-size:12px;color:#829bb4;margin:7px 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
+.stat{background:#10243a;border:1px solid #1b3b56;border-radius:8px;padding:15px}
+.stat-label{font-size:11px;color:#8da9c2;text-transform:uppercase;letter-spacing:1px}
+.stat-number{font-size:26px;font-weight:bold;margin-top:7px;color:#50caff}
+.stat:nth-child(2) .stat-number{color:#f5b94f}
+.stat:nth-child(3) .stat-number{color:#52d9a1}
+.stat:nth-child(4) .stat-number{color:#a9a2ff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+.panel{background:#0d2034;border:1px solid #1b3b56;border-radius:9px;padding:14px}
+.panel-title{font-size:13px;font-weight:bold;letter-spacing:1px;margin:0 0 12px;color:#d8eaff}
+.map-tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.map-tools input{flex:1;min-width:160px;background:#081727;border:1px solid #28455e;color:white;border-radius:5px;padding:11px}
+.map-tools button{background:#087eaf;color:white;border:0;border-radius:5px;padding:10px 15px;cursor:pointer;font-weight:bold}
+.map-tools button:hover{background:#0b9bd3}
+#airportStatus{font-size:11px;color:#8ca7c0;margin-bottom:9px}
+#map{height:650px;width:100%;border-radius:6px;background:#10243a}
+.side-panel{margin-bottom:14px}
+.person{padding:11px 0;border-bottom:1px solid #1b344c;font-size:12px;color:#d9e8f6}
+.person small{display:block;color:#829bb4;margin-top:5px}
+.empty{color:#829bb4;font-size:12px;padding:10px 0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#38d99b;margin-right:7px}
+.info{font-size:12px;color:#9cb2c9;line-height:1.8}
+#selectedAirport{color:#e6f4ff}
+.notice{margin-top:12px;padding:12px;background:#102b42;border-left:3px solid #37bce9;color:#9fc6e1;font-size:11px;line-height:1.6}
+footer{text-align:center;padding:22px;color:#607c97;font-size:11px}
+.airport-marker{width:10px;height:10px;border:2px solid #70d8ff;background:#123d5a;border-radius:50%;box-shadow:0 0 8px #36bfff}
+.airport-marker.large{width:14px;height:14px;background:#168fc6;border-color:#b8edff}
+.airport-marker.medium{background:#155d85}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102b42;color:#e8f2ff}
+.leaflet-popup-content{font-size:12px}
+.leaflet-container a.leaflet-popup-close-button{color:white}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(30,151,211,.3)}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#126e9d;color:white}
+@media(max-width:950px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#map{height:520px}}
+@media(max-width:550px){header{height:auto;padding:15px;align-items:flex-start;flex-direction:column}main{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}#map{height:430px}.heading h1{font-size:19px}}
+</style>
+</head>
+
+<body>
+<header>
+    <div class="logo">VATSKY<span>VIRTUAL AVIATION NETWORK</span></div>
+    <nav>
+        <a href="/">ANA SAYFA</a>
+        <a href="/profile">PİLOT PROFİLİ</a>
+        <a href="/map">GLOBAL RADAR</a>
+    </nav>
+    <div class="network">NETWORK SYSTEM</div>
+</header>
+
+<main>
+    <div class="heading">
+        <div>
+            <h1>GLOBAL NETWORK RADAR</h1>
+            <p>VATSky çevrimiçi havacılık ağı ve dünya havalimanları</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <div class="stat-label">ONLINE PILOTS</div>
+            <div class="stat-number" id="pilotCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">ACTIVE FLIGHTS</div>
+            <div class="stat-number" id="flightCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">ACTIVE ATC</div>
+            <div class="stat-number" id="atcCount">0</div>
+        </div>
+        <div class="stat">
+            <div class="stat-label">ACTIVE SUP</div>
+            <div class="stat-number" id="supCount">0</div>
+        </div>
+    </div>
+
+    <div class="layout">
+        <section class="panel">
+            <h2 class="panel-title">◈ LIVE NETWORK MAP</h2>
+
+            <div class="map-tools">
+                <input id="airportSearch" placeholder="ICAO / IATA / Havalimanı adı">
+                <button id="searchButton">SEARCH</button>
+            </div>
+
+            <div id="airportStatus">Havalimanı verileri bekleniyor...</div>
+            <div id="map"></div>
+
+            <div class="notice">
+                RADAR STATUS: Harita ve havalimanı verileri aktiftir.
+                Gerçek uçak trafiği için MSFS bağlantı uygulaması gereklidir.
+                Şu anda sahte uçak konumu gösterilmemektedir.
+            </div>
+        </section>
+
+        <aside>
+            <section class="panel side-panel">
+                <h2 class="panel-title">◈ ACTIVE ATC</h2>
+                <div id="atcList" class="empty">Kontrolör verileri yükleniyor...</div>
+            </section>
+
+            <section class="panel side-panel">
+                <h2 class="panel-title">◈ ACTIVE SUPERVISORS</h2>
+                <div id="supList" class="empty">Süpervizör verileri yükleniyor...</div>
+            </section>
+
+            <section class="panel side-panel">
+                <h2 class="panel-title">◈ AIRPORT INFORMATION</h2>
+                <div id="selectedAirport" class="info">
+                    Haritadan bir havalimanı seç.
+                </div>
+            </section>
+
+            <section class="panel side-panel">
+                <h2 class="panel-title">◈ SYSTEM STATUS</h2>
+                <div class="person"><span class="dot"></span>Map System Ready</div>
+                <div class="person" id="connectionStatus">Server connecting...</div>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<footer>VATSKY NETWORK · INDEPENDENT VIRTUAL AVIATION NETWORK · SIMULATION ONLY</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+<script>
+const map=L.map("map").setView([39,35],5);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:"&copy; OpenStreetMap contributors",
+    maxZoom:19
+}).addTo(map);
+
+const cluster=L.markerClusterGroup({
+    chunkedLoading:true,
+    maxClusterRadius:45,
+    showCoverageOnHover:false
+});
+map.addLayer(cluster);
+
+let airportMarkers=[];
+
+function airportIcon(type){
+    const size=type==="large_airport"?"large":
+               type==="medium_airport"?"medium":"small";
+
+    return L.divIcon({
+        className:"",
+        html:`<div class="airport-marker ${size}"></div>`,
+        iconSize:[16,16],
+        iconAnchor:[8,8]
+    });
+}
+
+function showAirport(a){
+    const box=document.getElementById("selectedAirport");
+    box.replaceChildren();
+
+    const title=document.createElement("strong");
+    title.textContent=a.name||"Unknown Airport";
+
+    const info=document.createElement("div");
+    info.style.marginTop="8px";
+    info.textContent=
+        "ICAO: "+(a.icao_code||a.gps_code||a.ident||"-")+
+        "\nIATA: "+(a.iata_code||"-")+
+        "\nCountry: "+(a.iso_country||"-")+
+        "\nCity: "+(a.municipality||"-")+
+        "\nElevation: "+(a.elevation_ft||"-")+" ft";
+
+    info.style.whiteSpace="pre-line";
+    box.append(title,info);
+}
+
+async function loadAirports(){
+    const status=document.getElementById("airportStatus");
+    status.textContent="Loading global airport database...";
+
+    Papa.parse("https://davidmegginson.github.io/ourairports-data/airports.csv",{
+        download:true,
+        header:true,
+        skipEmptyLines:true,
+
+        complete:function(results){
+            const rows=results.data||[];
+
+            const airports=rows.filter(a=>
+                ["large_airport","medium_airport","small_airport"].includes(a.type)&&
+                Number.isFinite(Number(a.latitude_deg))&&
+                Number.isFinite(Number(a.longitude_deg))&&a.name
+            );
+
+            airportMarkers=[];
+            cluster.clearLayers();
+
+            airports.forEach(a=>{
+                const code=a.icao_code||a.gps_code||a.ident||"";
+
+                const marker=L.marker(
+                    [Number(a.latitude_deg),Number(a.longitude_deg)],
+                    {icon:airportIcon(a.type),title:code+" "+a.name}
+                );
+
+                const popup=document.createElement("div");
+                const name=document.createElement("strong");
+                name.textContent=a.name;
+
+                const detail=document.createElement("div");
+                detail.textContent="ICAO: "+code+" | IATA: "+(a.iata_code||"-");
+
+                popup.append(name,detail);
+                marker.bindPopup(popup);
+                marker.on("click",()=>showAirport(a));
+
+                airportMarkers.push({airport:a,marker:marker});
+            });
+
+            cluster.addLayers(airportMarkers.map(x=>x.marker));
+
+            status.textContent=
+                airports.length.toLocaleString("tr-TR")+
+                " airports loaded · OurAirports";
+        },
+
+        error:function(error){
+            console.error(error);
+            status.textContent="Airport database could not be loaded.";
+        }
+    });
+}
+
+function searchAirport(){
+    const q=document.getElementById("airportSearch").value.trim().toLowerCase();
+    if(!q)return;
+
+    const result=airportMarkers.find(item=>{
+        const a=item.airport;
+        return [a.name,a.icao_code,a.iata_code,a.gps_code,a.ident,a.municipality]
+            .some(v=>v&&v.toLowerCase()===q);
+    })||airportMarkers.find(item=>{
+        const a=item.airport;
+        return [a.name,a.icao_code,a.iata_code,a.gps_code,a.ident,a.municipality]
+            .some(v=>v&&v.toLowerCase().includes(q));
+    });
+
+    if(!result){
+        alert("Airport not found.");
+        return;
+    }
+
+    map.setView(result.marker.getLatLng(),11);
+    cluster.zoomToShowLayer(result.marker,()=>{
+        result.marker.openPopup();
+        showAirport(result.airport);
+    });
+}
+
+document.getElementById("searchButton").addEventListener("click",searchAirport);
+document.getElementById("airportSearch").addEventListener("keydown",e=>{
+    if(e.key==="Enter")searchAirport();
+});
+
+function renderUsers(id,users,message){
+    const element=document.getElementById(id);
+    element.replaceChildren();
+
+    if(!users||users.length===0){
+        element.textContent=message;
+        element.className="empty";
+        return;
+    }
+
+    element.className="";
+    users.forEach(user=>{
+        const item=document.createElement("div");
+        item.className="person";
+
+        const dot=document.createElement("span");
+        dot.className="dot";
+
+        const name=document.createElement("strong");
+        name.textContent=user.username||"Unknown pilot";
+
+        const details=document.createElement("small");
+        details.textContent=user.callsign||user.role||"";
+
+        item.append(dot,name,details);
+        element.appendChild(item);
+    });
+}
+
+async function loadPresence(){
+    try{
+        const response=await fetch("/api/presence");
+        if(!response.ok)throw new Error("Server error");
+
+        const data=await response.json();
+
+        document.getElementById("pilotCount").textContent=data.onlinePilots??0;
+        document.getElementById("atcCount").textContent=data.atcCount??0;
+        document.getElementById("supCount").textContent=data.supCount??0;
+
+        renderUsers("atcList",data.atc,"No active ATC controllers.");
+        renderUsers("supList",data.sup,"No active supervisors.");
+
+        document.getElementById("connectionStatus").textContent="Server connected.";
+
+    }catch(error){
+        document.getElementById("connectionStatus").textContent="Server connection failed.";
+        console.error(error);
+    }
+}
+
+loadAirports();
+loadPresence();
+setInterval(loadPresence,30000);
+</script>
+
+<script src="/presence.js"></script>
+</body>
+</html>
