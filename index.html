@@ -4,238 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>VATSky | Bağımsız Sanal Havacılık Ağı</title>
-<meta name="description" content="VATSky bağımsız sanal havacılık ağına katıl. Pilot ve ATC kariyerini geliştir, uçuşlarını yönet ve sanal havacılık topluluğuna katıl.">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<title>VATSky | Virtual Aviation Network</title>
+<meta name="description" content="VATSky bağımsız sanal havacılık ağı. Pilot ve ATC kariyerini oluştur, uçuşlarını yönet ve sanal havacılık topluluğuna katıl.">
 <meta name="theme-color" content="#071426">
-<meta name="author" content="VATSky">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://vatsky.onrender.com/">
-
 <meta property="og:type" content="website">
-<meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="VATSky | Virtual Aviation Network">
-<meta property="og:description" content="Kendi sanal havacılık kariyerini oluştur.">
+<meta property="og:description" content="Gökyüzünde kendi hikâyeni yaz.">
 <meta property="og:url" content="https://vatsky.onrender.com/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1400&q=85">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "VATSky",
-  "url": "https://vatsky.onrender.com/",
-  "description": "Bağımsız sanal havacılık ağı.",
-  "inLanguage": "tr-TR"
-}
-</script>
 
 <style>
 :root {
-  --bg: #06101e;
-  --panel: #0c1b2e;
-  --panel2: #10243b;
-  --border: #203b58;
-  --blue: #35bdf5;
-  --blue2: #168bc5;
-  --text: #f3f7fc;
-  --muted: #9aadc2;
-  --green: #39d99a;
+  --bg:#06101e;
+  --panel:#0c1b2e;
+  --panel2:#10243b;
+  --border:#203b58;
+  --blue:#35bdf5;
+  --blue2:#168bc5;
+  --text:#f3f7fc;
+  --muted:#9aadc2;
+  --green:#39d99a;
 }
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+header{
+  min-height:78px;padding:0 7%;display:flex;align-items:center;
+  justify-content:space-between;background:rgba(6,16,30,.97);
+  border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(15px)
 }
-
-a { color: inherit; text-decoration: none; }
-button { font-family: inherit; }
-
-header {
-  min-height: 78px;
-  padding: 0 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: rgba(6,16,30,.96);
-  border-bottom: 1px solid var(--border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  backdrop-filter: blur(15px);
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.logo span,.footer-logo span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:19px;flex-wrap:wrap}
+nav a{font-size:12px;color:#b6c7d9;transition:.2s}
+nav a:hover{color:var(--blue)}
+.btn{
+  display:inline-flex;justify-content:center;align-items:center;
+  padding:13px 20px;background:linear-gradient(135deg,#21a9e7,#1478b5);
+  color:white;border:1px solid #35bdf5;border-radius:7px;
+  font-weight:bold;font-size:13px;cursor:pointer;transition:.2s
 }
-
-.logo { font-size: 27px; font-weight: 900; letter-spacing: 3px; }
-.logo span, .footer-logo span { color: var(--blue); }
-
-nav { display: flex; align-items: center; gap: 25px; }
-nav a { font-size: 13px; color: #b6c7d9; transition: .2s; }
-nav a:hover { color: var(--blue); }
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 13px 21px;
-  background: linear-gradient(135deg, #21a9e7, #1478b5);
-  color: white;
-  border: 1px solid #35bdf5;
-  border-radius: 7px;
-  font-weight: bold;
-  font-size: 13px;
-  cursor: pointer;
-  transition: .2s;
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn.secondary{background:#112840;border-color:#31516d}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.hero{
+  min-height:610px;padding:110px 9%;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(4,13,26,.98),rgba(4,13,26,.78),rgba(4,13,26,.3)),
+  url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1900&q=90") center/cover;
+  border-bottom:1px solid #1b3853
 }
-
-.btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
-.btn.secondary { background: #112840; border-color: #31516d; }
-.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
-
-.hero {
-  min-height: 620px;
-  padding: 115px 9%;
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(4,13,26,.98), rgba(4,13,26,.78), rgba(4,13,26,.25)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1900&q=90") center/cover;
-  border-bottom: 1px solid #1b3853;
+.hero-content{max-width:760px}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:4px;text-transform:uppercase}
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.08;margin:23px 0;letter-spacing:-2px}
+.hero h1 span{color:var(--blue)}
+.hero p{max-width:620px;color:#c1cfdf;font-size:17px;line-height:1.9}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:27px;color:#91a9c1;font-size:12px;letter-spacing:1px}
+section{padding:80px 8%}
+.section-heading{margin-bottom:35px}
+.section-heading .eyebrow{margin-bottom:13px}
+.section-heading h2{font-size:clamp(27px,4vw,37px);margin-bottom:13px}
+.section-heading p{color:var(--muted);line-height:1.8;max-width:700px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:28px 8%;background:#0a192b;border-bottom:1px solid var(--border)}
+.stat{text-align:center;padding:12px}
+.stat strong{display:block;font-size:20px;color:var(--blue);margin-bottom:8px}
+.stat span{color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.card{
+  padding:27px;background:linear-gradient(145deg,#10243a,#0a192b);
+  border:1px solid var(--border);border-radius:12px;transition:.25s;min-height:205px
 }
-
-.hero-content { max-width: 760px; }
-.eyebrow { color: var(--blue); font-size: 12px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; }
-.hero h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1.08; margin: 23px 0; letter-spacing: -2px; }
-.hero h1 span { color: var(--blue); }
-.hero p { max-width: 620px; color: #c1cfdf; font-size: 17px; line-height: 1.9; }
-.hero-actions { display: flex; gap: 13px; flex-wrap: wrap; margin-top: 32px; }
-.hero-note { margin-top: 27px; color: #91a9c1; font-size: 12px; letter-spacing: 1px; }
-
-section { padding: 85px 8%; }
-.section-heading { margin-bottom: 35px; }
-.section-heading .eyebrow { margin-bottom: 13px; }
-.section-heading h2 { font-size: clamp(27px, 4vw, 37px); margin-bottom: 13px; }
-.section-heading p { color: var(--muted); line-height: 1.8; max-width: 700px; font-size: 14px; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: -1px;
-  padding: 28px 8%;
-  background: #0a192b;
-  border-bottom: 1px solid var(--border);
+.card:hover{transform:translateY(-5px);border-color:#258fc2;box-shadow:0 12px 35px rgba(0,0,0,.2)}
+.card-icon{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:#123653;border:1px solid #245477;border-radius:10px;font-size:23px;margin-bottom:19px}
+.card h3{font-size:18px;margin-bottom:11px}
+.card p{color:var(--muted);font-size:13px;line-height:1.8}
+.card-link{display:inline-block;color:var(--blue);font-size:13px;font-weight:bold;margin-top:17px}
+.career-section{background:#091829;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.career-card{background:linear-gradient(145deg,#112943,#0b1c30);border:1px solid #284965;border-radius:13px;padding:30px}
+.career-card h3{font-size:22px;margin-bottom:13px}
+.career-card p{color:var(--muted);line-height:1.8;font-size:14px;margin-bottom:18px}
+.rank-list{display:flex;gap:9px;flex-wrap:wrap}
+.rank{padding:9px 13px;border-radius:6px;background:#142f49;border:1px solid #315572;color:#a9ddf5;font-size:12px;font-weight:bold}
+.live-panel{
+  background:linear-gradient(110deg,#102943,#0b1b2e);
+  border:1px solid #294c69;border-radius:14px;padding:35px;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center
 }
-
-.stat { text-align: center; padding: 12px; }
-.stat strong { display: block; font-size: 20px; color: var(--blue); margin-bottom: 8px; }
-.stat span { color: var(--muted); font-size: 12px; }
-
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px; }
-
-.card {
-  padding: 27px;
-  background: linear-gradient(145deg, #10243a, #0a192b);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  transition: .25s;
-  min-height: 205px;
+.live-panel h3{font-size:25px;margin:17px 0}
+.live-panel p{color:var(--muted);line-height:1.9;font-size:14px}
+.live-status{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:bold;letter-spacing:1px}
+.live-dot{height:9px;width:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+.live-info{background:#091a2c;border:1px solid #29445e;border-radius:10px;padding:23px}
+.live-info strong{display:block;margin-bottom:12px}
+.live-info p{font-size:12px}
+.download-section{background:#081728}
+.download-card{
+  min-height:310px;display:flex;flex-direction:column;padding:27px;
+  background:linear-gradient(145deg,#102943,#0a192b);
+  border:1px solid #29445e;border-radius:13px
 }
-
-.card:hover { transform: translateY(-5px); border-color: #258fc2; box-shadow: 0 12px 35px rgba(0,0,0,.2); }
-.card-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background: #123653; border: 1px solid #245477; border-radius: 10px; font-size: 23px; margin-bottom: 19px; }
-.card h3 { font-size: 18px; margin-bottom: 11px; }
-.card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
-.card-link { display: inline-block; color: var(--blue); font-size: 13px; font-weight: bold; margin-top: 17px; }
-
-.career-section { background: #091829; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.career-card { background: linear-gradient(145deg, #112943, #0b1c30); border: 1px solid #284965; border-radius: 13px; padding: 30px; }
-.career-card h3 { font-size: 22px; margin-bottom: 13px; }
-.career-card p { color: var(--muted); line-height: 1.8; font-size: 14px; margin-bottom: 18px; }
-.rank-list { display: flex; gap: 9px; flex-wrap: wrap; }
-.rank { padding: 9px 13px; border-radius: 6px; background: #142f49; border: 1px solid #315572; color: #a9ddf5; font-size: 12px; font-weight: bold; }
-
-.live-panel {
-  background: linear-gradient(110deg, #102943, #0b1b2e);
-  border: 1px solid #294c69;
-  border-radius: 14px;
-  padding: 35px;
-  display: grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 30px;
-  align-items: center;
-}
-
-.live-panel h3 { font-size: 25px; margin: 17px 0; }
-.live-panel p { color: var(--muted); line-height: 1.9; font-size: 14px; }
-.live-status { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 12px; font-weight: bold; letter-spacing: 1px; }
-.live-dot { height: 9px; width: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
-.live-info { background: #091a2c; border: 1px solid #29445e; border-radius: 10px; padding: 23px; }
-.live-info strong { display: block; margin-bottom: 12px; }
-.live-info p { font-size: 12px; }
-
-.download-section { background: #081728; }
-.download-card { min-height: 310px; display: flex; flex-direction: column; padding: 27px; background: linear-gradient(145deg, #102943, #0a192b); border: 1px solid #29445e; border-radius: 13px; }
-.download-icon { font-size: 34px; margin-bottom: 19px; }
-.download-card h3 { font-size: 20px; margin-bottom: 12px; }
-.download-card p { color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
-.download-status { display: inline-block; width: max-content; margin: 19px 0 13px; padding: 7px 10px; background: #3d321d; color: #ffd17a; border-radius: 5px; font-size: 10px; font-weight: bold; letter-spacing: 1px; }
-.download-status.ready { background: #123b32; color: #6de8b0; }
-.download-note { margin-top: 25px; color: #8299b2; font-size: 12px; line-height: 1.8; }
-
-.banner { padding: 42px; background: linear-gradient(110deg, #10314d, #0b2037); border: 1px solid #2b5271; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-.banner h2 { font-size: 28px; margin-bottom: 12px; }
-.banner p { color: var(--muted); font-size: 14px; }
-
-footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: #8196ad; font-size: 12px; }
-.footer-logo { color: white; font-size: 18px; font-weight: bold; letter-spacing: 2px; margin-bottom: 7px; }
-.disclaimer { max-width: 650px; line-height: 1.7; text-align: right; }
-
-.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 50; justify-content: center; align-items: center; padding: 15px; }
-.modal.show { display: flex; }
-.modal-box { position: relative; width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; padding: 31px; background: #10243b; border: 1px solid #31516e; border-radius: 14px; }
-.modal-box h2 { color: var(--blue); margin-bottom: 10px; }
-.modal-description { color: var(--muted); font-size: 13px; line-height: 1.7; margin-bottom: 18px; }
-.modal-box label { display: block; color: #c8d8e8; font-size: 13px; margin: 13px 0 7px; }
-.modal-box input { width: 100%; padding: 13px; background: #071426; border: 1px solid #385571; border-radius: 7px; color: white; font-size: 14px; }
-.modal-box input:focus { outline: 1px solid var(--blue); }
-.modal-box .btn { width: 100%; margin-top: 20px; }
-.message { margin-top: 14px; color: #8bdcff; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
-.switch { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
-.switch a { color: var(--blue); cursor: pointer; }
-#accountInfo { color: var(--green); font-size: 11px; }
-
-@media(max-width: 1000px) {
-  header { padding: 0 4%; }
-  nav { gap: 13px; }
-  nav a { font-size: 12px; }
-  .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
-}
-
-@media(max-width: 720px) {
-  header { height: auto; min-height: 75px; padding: 17px 5%; align-items: flex-start; flex-direction: column; }
-  nav { width: 100%; flex-wrap: wrap; gap: 13px; }
-  nav a { font-size: 11px; }
-  .hero { min-height: 550px; padding: 75px 7%; background-position: 60% center; }
-  .hero h1 { letter-spacing: -1px; }
-  section { padding: 60px 6%; }
-  .cards { grid-template-columns: 1fr; }
-  .live-panel { grid-template-columns: 1fr; padding: 24px; }
-  .stats { padding: 20px 4%; gap: 5px; }
-  .stat strong { font-size: 16px; }
-  .stat span { font-size: 10px; }
-  .banner { padding: 27px; }
-  .disclaimer { text-align: left; }
+.download-icon{font-size:34px;margin-bottom:19px}
+.download-card h3{font-size:20px;margin-bottom:12px}
+.download-card p{color:var(--muted);font-size:13px;line-height:1.8;flex:1}
+.download-status{display:inline-block;width:max-content;margin:19px 0 13px;padding:7px 10px;background:#3d321d;color:#ffd17a;border-radius:5px;font-size:10px;font-weight:bold;letter-spacing:1px}
+.download-status.ready{background:#123b32;color:#6de8b0}
+.download-note{margin-top:25px;color:#8299b2;font-size:12px;line-height:1.8}
+.banner{padding:42px;background:linear-gradient(110deg,#10314d,#0b2037);border:1px solid #2b5271;border-radius:14px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.banner h2{font-size:28px;margin-bottom:12px}
+.banner p{color:var(--muted);font-size:14px}
+footer{padding:35px 8%;background:#050e19;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:#8196ad;font-size:12px}
+.footer-logo{color:white;font-size:18px;font-weight:bold;letter-spacing:2px;margin-bottom:7px}
+.disclaimer{max-width:650px;line-height:1.7;text-align:right}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:50;justify-content:center;align-items:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{position:relative;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;padding:31px;background:#10243b;border:1px solid #31516e;border-radius:14px}
+.modal-box h2{color:var(--blue);margin-bottom:10px}
+.modal-description{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:18px}
+.modal-box label{display:block;color:#c8d8e8;font-size:13px;margin:13px 0 7px}
+.modal-box input{width:100%;padding:13px;background:#071426;border:1px solid #385571;border-radius:7px;color:white;font-size:14px}
+.modal-box input:focus{outline:1px solid var(--blue)}
+.modal-box .btn{width:100%;margin-top:20px}
+.message{margin-top:14px;color:#8bdcff;font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.switch{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+.switch a{color:var(--blue);cursor:pointer}
+.close{position:absolute;right:15px;top:12px;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+#accountInfo{color:var(--green);font-size:11px}
+@media(max-width:1000px){header{padding:15px 4%;gap:15px;flex-wrap:wrap}nav{gap:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+  header{padding:17px 5%;align-items:flex-start;flex-direction:column}
+  nav{width:100%;gap:12px}
+  nav a{font-size:11px}
+  nav .btn{padding:10px 12px}
+  .hero{min-height:540px;padding:75px 7%;background-position:60% center}
+  .hero h1{letter-spacing:-1px}
+  section{padding:60px 6%}
+  .cards{grid-template-columns:1fr}
+  .live-panel{grid-template-columns:1fr;padding:24px}
+  .stats{padding:20px 4%;gap:5px}
+  .stat strong{font-size:16px}
+  .stat span{font-size:10px}
+  .banner{padding:27px}
+  .disclaimer{text-align:left}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -246,7 +162,7 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
     <a href="#kariyer">Kariyer</a>
     <a href="#canli">Canlı Ağ</a>
     <a href="#indirmeler">İndirmeler</a>
-    <a href="/profile">Pilot Profilim</a>
+    <a href="/profile">Profilim</a>
     <span id="accountInfo"></span>
     <button class="btn secondary" onclick="openModal('login')">Giriş Yap</button>
     <button class="btn" onclick="openModal('register')">Kayıt Ol</button>
@@ -254,7 +170,6 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
 </header>
 
 <main>
-
 <section class="hero" id="anasayfa">
   <div class="hero-content">
     <div class="eyebrow">INDEPENDENT VIRTUAL AVIATION NETWORK</div>
@@ -269,7 +184,7 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
 </section>
 
 <div class="stats">
-  <div class="stat"><strong>PILOT</strong><span>Kendi uçuş kariyerin</span></div>
+  <div class="stat"><strong>PILOT</strong><span>Pilot uçuş kariyeri</span></div>
   <div class="stat"><strong>ATC</strong><span>Hava trafik kontrol kariyeri</span></div>
   <div class="stat"><strong>NETWORK</strong><span>Bağımsız sanal havacılık ağı</span></div>
 </div>
@@ -278,32 +193,31 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
   <div class="section-heading">
     <div class="eyebrow">VATSKY ECOSYSTEM</div>
     <h2>VATSky Sistemleri</h2>
-    <p>Pilotlardan hava trafik kontrolörlerine kadar bütün sanal havacılık deneyimini tek bir ağda buluşturuyoruz.</p>
+    <p>Pilotlardan hava trafik kontrolörlerine kadar sanal havacılık deneyimini tek bir ağda buluşturuyoruz.</p>
   </div>
-
   <div class="cards">
     <article class="card">
       <div class="card-icon">✈️</div>
       <h3>Pilot Sistemi</h3>
-      <p>VATSky hesabını oluştur, uçuş planlarını yönet, uçuş geçmişini takip et ve pilot kariyerinde yüksel.</p>
+      <p>Hesabını oluştur, uçuş planlarını yönet, uçuş geçmişini takip et ve pilot kariyerinde yüksel.</p>
       <a class="card-link" href="/profile">Pilot Profilini Aç →</a>
     </article>
     <article class="card">
       <div class="card-icon">📡</div>
       <h3>VATSky Radar</h3>
-      <p>VATSky ağına bağlanan pilotları ve kontrolörleri takip etmek için geliştirdiğimiz özgün radar uygulaması.</p>
-      <a class="card-link" href="/map">VATSky Radar'ı Aç →</a>
+      <p>VATSky ağına bağlanan pilotları ve kontrolörleri masaüstü Radar uygulamasından takip et.</p>
+      <a class="card-link" href="/downloads/VATSky%20Radar%20Setup.exe" download>Radar Uygulamasını İndir →</a>
     </article>
     <article class="card">
       <div class="card-icon">🎧</div>
       <h3>ATC Sistemi</h3>
-      <p>Kontrolör kariyerini geliştir, görev saatlerini kazan, sınavlara katıl ve yeni kontrol pozisyonlarının kilidini aç.</p>
+      <p>Kontrolör kariyerini geliştir, görev saatleri kazan ve yeni kontrol pozisyonlarının kilidini aç.</p>
       <a class="card-link" href="/profile">ATC Kariyerini Gör →</a>
     </article>
     <article class="card">
       <div class="card-icon">🛫</div>
       <h3>Uçuş Planları</h3>
-      <p>Kalkış, varış, uçak ve rota bilgilerini düzenle. SimBrief uçuş planlarını destekleyen altyapıyı kullan.</p>
+      <p>Kalkış, varış, uçak ve rota bilgilerini düzenle. SimBrief destekli planlama altyapısını kullan.</p>
       <a class="card-link" href="/profile">Uçuş Sistemine Git →</a>
     </article>
     <article class="card">
@@ -325,19 +239,19 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
   <div class="section-heading">
     <div class="eyebrow">CAREER SYSTEM</div>
     <h2>Kendi kariyerini oluştur</h2>
-    <p>VATSky içerisinde pilot ve ATC kariyerleri birbirinden bağımsızdır. Her iki kariyer de kendi ilerleme sistemine sahiptir.</p>
+    <p>Pilot ve ATC kariyerleri birbirinden bağımsızdır. Her iki kariyer de kendi ilerleme sistemine sahiptir.</p>
   </div>
   <div class="cards">
     <article class="career-card">
       <h3>✈️ Pilot Kariyeri</h3>
-      <p>Uçuş saatlerini artırarak pilot rütbelerinde ilerle. Gerekli aşamalarda sınav ve kurucu onayı süreçlerine katıl.</p>
+      <p>Uçuş saatlerini artırarak pilot rütbelerinde ilerle. Gerekli aşamalarda sınav süreçlerine katıl.</p>
       <div class="rank-list">
         <span class="rank">FS0</span><span class="rank">FS1</span><span class="rank">FS2</span><span class="rank">FS3</span>
       </div>
     </article>
     <article class="career-card">
       <h3>📡 ATC Kariyeri</h3>
-      <p>ATC görev saatlerini tamamla, sınavlardan geç ve kurucu onayıyla yeni kontrol pozisyonlarına yüksel.</p>
+      <p>ATC görev saatlerini tamamla, sınavlardan geç ve gerekli onaylarla yeni kontrol pozisyonlarına yüksel.</p>
       <div class="rank-list">
         <span class="rank">AS1</span><span class="rank">AS2</span><span class="rank">AS3</span><span class="rank">AS4</span><span class="rank">AS5</span>
       </div>
@@ -349,18 +263,20 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
   <div class="section-heading">
     <div class="eyebrow">VATSKY LIVE NETWORK</div>
     <h2>VATSky Canlı Ağı</h2>
-    <p>Yalnızca VATSky ağına bağlanan pilotların verilerini gösterecek bağımsız bir canlı uçuş sistemi geliştiriyoruz.</p>
+    <p>Yalnızca VATSky ağına bağlanan pilotların verilerini gösterecek bağımsız bir canlı uçuş sistemi.</p>
   </div>
   <div class="live-panel">
     <div>
       <div class="live-status"><span class="live-dot"></span> VATSKY NETWORK</div>
       <h3>Gökyüzünü kendi ağımızda takip et.</h3>
-      <p>VATSky Pilot Panel üzerinden ağa bağlanan uçakların konumları, çağrı kodları, irtifaları ve rotaları VATSky Radar üzerinde gösterilecek.</p>
-      <div style="margin-top:24px"><a href="/map" class="btn">VATSky Radar'ı Aç →</a></div>
+      <p>VATSky ağına bağlanan uçakların konumları, çağrı kodları, irtifaları ve rotaları Radar uygulamasında gösterilecek.</p>
+      <div style="margin-top:24px">
+        <a href="/downloads/VATSky%20Radar%20Setup.exe" class="btn" download>VATSky Radar'ı İndir →</a>
+      </div>
     </div>
     <div class="live-info">
       <strong>📡 Sistem Bilgisi</strong>
-      <p>Radar arayüzü geliştirilmektedir. MSFS 2024 bağlantısı ve canlı uçak konumları tamamlanana kadar gerçek uçuş verisi gösterilmeyebilir.</p>
+      <p>Canlı uçuş verileri için MSFS 2024 bağlantı istemcisi ve sunucu entegrasyonu gereklidir. Tamamlanmamış özellikler henüz aktif olarak sunulmamaktadır.</p>
     </div>
   </div>
 </section>
@@ -369,32 +285,32 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
   <div class="section-heading">
     <div class="eyebrow">VATSKY DOWNLOAD CENTER</div>
     <h2>İndirme Merkezi</h2>
-    <p>VATSky ağına bağlanmak ve sanal havacılık deneyimini geliştirmek için hazırlanan uygulamalar.</p>
+    <p>VATSky ağına bağlanmak için masaüstü uygulamalarını indir.</p>
   </div>
   <div class="cards">
     <article class="download-card">
       <div class="download-icon">👨‍✈️</div>
-      <h3>VATSky Pilot Panel</h3>
-      <p>VATSky hesabınla giriş yap, uçuş planlarını yönet ve MSFS 2024 bağlantını kontrol et.</p>
-      <span class="download-status">GELİŞTİRİLİYOR</span>
-      <button class="btn" disabled>Yakında İndirilecek</button>
+      <h3>VATSky Pilot Setup</h3>
+      <p>Pilot uygulamasını bilgisayarına kur. VATSky hesabınla giriş yap ve uçuş sistemlerine eriş.</p>
+      <span class="download-status ready">KURULUM DOSYASI</span>
+      <a class="btn" href="/downloads/VATSky%20Pilot%20Setup.exe" download>Pilot Uygulamasını İndir ↓</a>
     </article>
     <article class="download-card">
       <div class="download-icon">📡</div>
-      <h3>VATSky Radar</h3>
-      <p>Hava trafik kontrolörleri için geliştirilen radar uygulaması. Pilotları ve ağ trafiğini takip et.</p>
-      <span class="download-status ready">WEB ARAYÜZÜ</span>
-      <a href="/map" class="btn">Radar'ı Aç →</a>
+      <h3>VATSky Radar Setup</h3>
+      <p>VATSky Radar masaüstü uygulamasını indir. Ağdaki pilot ve kontrolörleri takip et.</p>
+      <span class="download-status ready">KURULUM DOSYASI</span>
+      <a class="btn" href="/downloads/VATSky%20Radar%20Setup.exe" download>Radar Uygulamasını İndir ↓</a>
     </article>
     <article class="download-card">
       <div class="download-icon">🛩️</div>
       <h3>VATSky Models</h3>
-      <p>VATSky uçak model paketleri ve model eşleştirme altyapısı için hazırlanan paketler.</p>
+      <p>Uçak model paketleri ve model eşleştirme altyapısı için hazırlanan paketler.</p>
       <span class="download-status">GELİŞTİRİLİYOR</span>
       <button class="btn" disabled>Yakında İndirilecek</button>
     </article>
   </div>
-  <p class="download-note">Pilot Panel ve VATSky Models paketleri henüz genel kullanıma sunulmamıştır. İndirme bağlantıları testler tamamlandığında yayınlanacaktır. İlk simülatör hedefimiz Microsoft Flight Simulator 2024'tür.</p>
+  <p class="download-note">İlk simülatör hedefimiz Microsoft Flight Simulator 2024'tür. Uygulama indirmeleri Windows bilgisayarlar içindir.</p>
 </section>
 
 <section id="katil">
@@ -407,7 +323,6 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
     <button class="btn" onclick="openModal('register')">Ücretsiz Hesap Oluştur →</button>
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -421,90 +336,57 @@ footer { padding: 35px 8%; background: #050e19; border-top: 1px solid var(--bord
   </div>
 </footer>
 
-<!-- GİRİŞ VE KAYIT PENCERESİ -->
-
 <div class="modal" id="authModal">
   <div class="modal-box">
-    <button class="close" onclick="closeModal()">×</button>
+    <button class="close" onclick="closeModal()" aria-label="Kapat">×</button>
 
     <div id="registerForm">
       <h2>Pilot Kaydı</h2>
       <p class="modal-description">VATSky topluluğuna katıl ve kendi pilot hesabını oluştur.</p>
-
       <label for="regUsername">Kullanıcı adı</label>
       <input id="regUsername" type="text" minlength="3" maxlength="30" autocomplete="username" placeholder="Kullanıcı adın">
-
       <label for="regEmail">E-posta adresi</label>
       <input id="regEmail" type="email" autocomplete="email" placeholder="ornek@mail.com">
-
       <label for="regPassword">Şifre (en az 8 karakter)</label>
       <input id="regPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Şifren">
-
       <button class="btn" id="registerButton" onclick="registerPilot()">Hesap Oluştur</button>
       <div class="message" id="registerMessage" aria-live="polite"></div>
-
-      <div class="switch">
-        Zaten hesabın var mı? <a onclick="showForm('login')">Giriş yap</a>
-      </div>
+      <div class="switch">Zaten hesabın var mı? <a onclick="showForm('login')">Giriş yap</a></div>
     </div>
 
     <div id="loginForm" style="display:none">
       <h2>Pilot Girişi</h2>
-      <p class="modal-description">VATSky hesabına giriş yap.</p>
-
-      <label for="loginEmail">E-posta adresi</label>
-      <input id="loginEmail" type="email" autocomplete="username" placeholder="ornek@mail.com">
-
+      <p class="modal-description">VATSky hesabına Pilot ID ve şifrenle giriş yap.</p>
+      <label for="loginPilotId">Pilot ID</label>
+      <input id="loginPilotId" type="text" autocomplete="username" placeholder="VSK123456">
       <label for="loginPassword">Şifre</label>
       <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Şifren">
-
       <button class="btn" id="loginButton" onclick="loginPilot()">Giriş Yap</button>
       <div class="message" id="loginMessage" aria-live="polite"></div>
-
-      <div class="switch">
-        <a onclick="showForm('forgot')">Şifremi unuttum</a>
-      </div>
-
-      <div class="switch">
-        Hesabın yok mu? <a onclick="showForm('register')">Kayıt ol</a>
-      </div>
+      <div class="switch"><a onclick="showForm('forgot')">Şifremi unuttum</a></div>
+      <div class="switch">Hesabın yok mu? <a onclick="showForm('register')">Kayıt ol</a></div>
     </div>
 
-    <!-- ŞİFREMİ UNUTTUM -->
     <div id="forgotForm" style="display:none">
       <h2>Şifremi Unuttum</h2>
-      <p class="modal-description">
-        Hesabına kayıtlı e-posta adresini gir. Şifre sıfırlama bağlantısını gönderelim.
-      </p>
-
+      <p class="modal-description">Hesabına kayıtlı e-posta adresini gir. Şifre sıfırlama bağlantısını gönderelim.</p>
       <label for="forgotEmail">E-posta adresi</label>
       <input id="forgotEmail" type="email" autocomplete="email" placeholder="ornek@mail.com">
-
       <button class="btn" id="forgotButton" onclick="forgotPassword()">Sıfırlama Bağlantısı Gönder</button>
       <div class="message" id="forgotMessage" aria-live="polite"></div>
-
-      <div class="switch">
-        <a onclick="showForm('login')">Giriş ekranına dön</a>
-      </div>
+      <div class="switch"><a onclick="showForm('login')">Giriş ekranına dön</a></div>
     </div>
 
-    <!-- YENİ ŞİFRE -->
     <div id="resetForm" style="display:none">
       <h2>Yeni Şifre Belirle</h2>
-      <p class="modal-description">
-        VATSky hesabın için yeni bir şifre oluştur.
-      </p>
-
+      <p class="modal-description">VATSky hesabın için yeni bir şifre oluştur.</p>
       <label for="newPassword">Yeni şifre</label>
       <input id="newPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="En az 8 karakter">
-
       <label for="confirmPassword">Yeni şifreyi tekrar gir</label>
       <input id="confirmPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Şifreni tekrar gir">
-
       <button class="btn" id="resetButton" onclick="resetPassword()">Şifremi Değiştir</button>
       <div class="message" id="resetMessage" aria-live="polite"></div>
     </div>
-
   </div>
 </div>
 
@@ -515,17 +397,12 @@ function openModal(type) {
   modal.classList.add("show");
   showForm(type);
 }
-
 function closeModal() {
   modal.classList.remove("show");
 }
-
 function showForm(type) {
-  const forms = ["register", "login", "forgot", "reset"];
-
-  forms.forEach(name => {
-    document.getElementById(name + "Form").style.display =
-      name === type ? "block" : "none";
+  ["register","login","forgot","reset"].forEach(name => {
+    document.getElementById(name+"Form").style.display = name === type ? "block" : "none";
   });
 }
 
@@ -533,35 +410,22 @@ async function registerPilot() {
   const username = document.getElementById("regUsername").value.trim();
   const email = document.getElementById("regEmail").value.trim();
   const password = document.getElementById("regPassword").value;
-
   const message = document.getElementById("registerMessage");
   const button = document.getElementById("registerButton");
 
-  if (username.length < 3) {
-    message.textContent = "Kullanıcı adı en az 3 karakter olmalı.";
-    return;
-  }
-
-  if (!email || !email.includes("@")) {
-    message.textContent = "Geçerli bir e-posta adresi gir.";
-    return;
-  }
-
-  if (password.length < 8) {
-    message.textContent = "Şifre en az 8 karakter olmalı.";
-    return;
-  }
+  if (username.length < 3) { message.textContent = "Kullanıcı adı en az 3 karakter olmalı."; return; }
+  if (!email || !email.includes("@")) { message.textContent = "Geçerli bir e-posta adresi gir."; return; }
+  if (password.length < 8) { message.textContent = "Şifre en az 8 karakter olmalı."; return; }
 
   button.disabled = true;
   message.textContent = "Hesabın oluşturuluyor...";
 
   try {
     const response = await fetch("/api/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, email, password })
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username,email,password})
     });
-
     const data = await response.json();
 
     if (!response.ok) {
@@ -570,14 +434,16 @@ async function registerPilot() {
     }
 
     const pilotId = data.pilot?.pilot_id || "";
+    if (!pilotId) {
+      message.textContent = "Kayıt tamamlandı ancak Pilot ID alınamadı. Destek ekibiyle iletişime geç.";
+      return;
+    }
 
-    document.getElementById("loginEmail").value = email;
+    document.getElementById("loginPilotId").value = pilotId;
     document.getElementById("loginPassword").value = "";
-
     showForm("login");
     document.getElementById("loginMessage").textContent =
-      "Kayıt başarılı! Pilot ID: " + pilotId +
-      ". E-posta ve şifrenle giriş yapabilirsin.";
+      "Kayıt başarılı! Pilot ID: " + pilotId + ". Bu ID ve şifrenle giriş yapabilirsin.";
 
   } catch (error) {
     message.textContent = "Sunucuya bağlanılamadı. Lütfen tekrar dene.";
@@ -587,39 +453,32 @@ async function registerPilot() {
 }
 
 async function loginPilot() {
-  const email = document.getElementById("loginEmail").value.trim();
+  const pilotId = document.getElementById("loginPilotId").value.trim();
   const password = document.getElementById("loginPassword").value;
-
   const message = document.getElementById("loginMessage");
   const button = document.getElementById("loginButton");
 
-  if (!email || !password) {
-    message.textContent = "E-posta ve şifreni gir.";
-    return;
-  }
+  if (!pilotId || !password) { message.textContent = "Pilot ID ve şifreni gir."; return; }
 
   button.disabled = true;
   message.textContent = "Giriş yapılıyor...";
 
   try {
     const response = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({pilotId,password})
     });
-
     const data = await response.json();
 
     if (!response.ok) {
-      message.textContent = data.error || "E-posta veya şifre hatalı.";
+      message.textContent = data.error || "Pilot ID veya şifre hatalı.";
       return;
     }
 
     localStorage.setItem("vatsky_token", data.token);
     localStorage.setItem("vatsky_user", JSON.stringify(data.pilot));
-
     updateAccountInfo();
-
     message.textContent = "Giriş başarılı! Profiline yönlendiriliyorsun...";
 
     setTimeout(() => {
@@ -639,31 +498,24 @@ async function forgotPassword() {
   const message = document.getElementById("forgotMessage");
   const button = document.getElementById("forgotButton");
 
-  if (!email || !email.includes("@")) {
-    message.textContent = "Geçerli bir e-posta adresi gir.";
-    return;
-  }
+  if (!email || !email.includes("@")) { message.textContent = "Geçerli bir e-posta adresi gir."; return; }
 
   button.disabled = true;
   message.textContent = "İstek gönderiliyor...";
 
   try {
     const response = await fetch("/api/password/forgot", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email })
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email})
     });
-
     const data = await response.json();
 
     if (!response.ok) {
       message.textContent = data.error || "İstek gönderilemedi.";
       return;
     }
-
-    message.textContent =
-      "Hesap varsa sıfırlama bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.";
-
+    message.textContent = "Hesap varsa sıfırlama bağlantısı e-posta adresine gönderildi. Gelen kutunu ve spam klasörünü kontrol et.";
   } catch (error) {
     message.textContent = "Sunucuya bağlanılamadı. Daha sonra tekrar dene.";
   } finally {
@@ -676,40 +528,22 @@ async function resetPassword() {
   const confirmPassword = document.getElementById("confirmPassword").value;
   const message = document.getElementById("resetMessage");
   const button = document.getElementById("resetButton");
+  const token = new URLSearchParams(window.location.search).get("reset");
 
-  const params = new URLSearchParams(window.location.search);
-  const token = params.get("reset");
-
-  if (!token) {
-    message.textContent = "Şifre sıfırlama bağlantısı bulunamadı.";
-    return;
-  }
-
-  if (password.length < 8) {
-    message.textContent = "Şifre en az 8 karakter olmalıdır.";
-    return;
-  }
-
-  if (password.length > 128) {
-    message.textContent = "Şifre en fazla 128 karakter olabilir.";
-    return;
-  }
-
-  if (password !== confirmPassword) {
-    message.textContent = "Girdiğin şifreler aynı değil.";
-    return;
-  }
+  if (!token) { message.textContent = "Şifre sıfırlama bağlantısı bulunamadı."; return; }
+  if (password.length < 8) { message.textContent = "Şifre en az 8 karakter olmalıdır."; return; }
+  if (password.length > 128) { message.textContent = "Şifre en fazla 128 karakter olabilir."; return; }
+  if (password !== confirmPassword) { message.textContent = "Girdiğin şifreler aynı değil."; return; }
 
   button.disabled = true;
   message.textContent = "Şifren değiştiriliyor...";
 
   try {
     const response = await fetch("/api/password/reset", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, password })
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({token,password})
     });
-
     const data = await response.json();
 
     if (!response.ok) {
@@ -717,18 +551,15 @@ async function resetPassword() {
       return;
     }
 
-    message.textContent = data.message;
-
+    message.textContent = data.message || "Şifren başarıyla değiştirildi.";
     document.getElementById("newPassword").value = "";
     document.getElementById("confirmPassword").value = "";
-
-    window.history.replaceState({}, document.title, "/");
+    window.history.replaceState({},document.title,"/");
 
     setTimeout(() => {
       showForm("login");
-      document.getElementById("loginMessage").textContent =
-        "Şifren değiştirildi. Yeni şifrenle giriş yapabilirsin.";
-    }, 1800);
+      document.getElementById("loginMessage").textContent = "Şifren değiştirildi. Pilot ID ve yeni şifrenle giriş yapabilirsin.";
+    },1800);
 
   } catch (error) {
     message.textContent = "Sunucuya bağlanılamadı. Daha sonra tekrar dene.";
@@ -741,16 +572,11 @@ function updateAccountInfo() {
   const savedUser = localStorage.getItem("vatsky_user");
   const info = document.getElementById("accountInfo");
 
-  if (!savedUser) {
-    info.textContent = "";
-    return;
-  }
+  if (!savedUser) { info.textContent = ""; return; }
 
   try {
     const user = JSON.parse(savedUser);
-    info.textContent = user.pilot_id
-      ? "Pilot ID: " + user.pilot_id
-      : "Hesap aktif";
+    info.textContent = user.pilot_id ? "Pilot ID: " + user.pilot_id : "Hesap aktif";
   } catch (error) {
     info.textContent = "";
   }
@@ -758,23 +584,17 @@ function updateAccountInfo() {
 
 updateAccountInfo();
 
-modal.addEventListener("click", function(event) {
+modal.addEventListener("click", event => {
   if (event.target === modal) closeModal();
 });
-
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeModal();
 });
 
-// E-POSTADAKİ ŞİFRE SIFIRLAMA BAĞLANTISIYLA AÇILDIYSA
 const resetToken = new URLSearchParams(window.location.search).get("reset");
-
-if (resetToken) {
-  openModal("reset");
-}
+if (resetToken) openModal("reset");
 </script>
 
 <script src="/presence.js"></script>
-
 </body>
 </html>
