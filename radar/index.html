@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VATSky Radar</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+:root {
+    --bg: #07111f;
+    --panel: #0c1929;
+    --panel2: #101f32;
+    --border: #20344c;
+    --cyan: #00c8e8;
+    --text: #e8f1fb;
+    --muted: #8296ad;
+    --green: #28d49a;
+    --red: #ff6575;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.login-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(circle at 50% 30%, #12334c 0, transparent 45%),
+        var(--bg);
+}
+
+.login-card {
+    width: 390px;
+    max-width: calc(100% - 32px);
+    padding: 38px;
+    background: #0c1929;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 25px 80px #0008;
+}
+
+.logo {
+    text-align: center;
+    color: var(--cyan);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.login-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 8px 0 30px;
+    font-size: 13px;
+}
+
+.login-card label {
+    display: block;
+    font-size: 12px;
+    color: #a9bbce;
+    margin: 17px 0 8px;
+}
+
+.login-card input {
+    width: 100%;
+    background: #071321;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: white;
+    padding: 13px;
+    outline: none;
+}
+
+.login-card input:focus { border-color: var(--cyan); }
+
+.primary-button {
+    width: 100%;
+    border: 0;
+    border-radius: 7px;
+    padding: 13px;
+    margin-top: 23px;
+    color: #00131b;
+    font-weight: 800;
+    background: var(--cyan);
+}
+
+.primary-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.login-message {
+    min-height: 20px;
+    color: var(--red);
+    font-size: 12px;
+    margin-top: 13px;
+    text-align: center;
+}
+
+.login-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+.forgot-link {
+    display: block;
+    margin: 15px auto 0;
+    padding: 5px;
+    border: 0;
+    background: transparent;
+    color: var(--cyan);
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.forgot-link:hover { color: white; }
+
+.forgot-panel {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    background: #071321;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.forgot-panel.open { display: block; }
+
+.forgot-panel p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.forgot-message {
+    min-height: 18px;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 10px;
+    color: var(--green);
+}
+
+.forgot-message.error { color: var(--red); }
+
+.secondary-button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 10px;
+    color: #c9d8e8;
+    background: #13243a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.secondary-button:disabled { opacity: .6; }
+
+.workspace {
+    display: none;
+    height: 100vh;
+    width: 100vw;
+    grid-template-rows: 58px minmax(0, 1fr) 165px 27px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: #0b1828;
+    border-bottom: 1px solid var(--border);
+}
+
+.top-brand {
+    color: var(--cyan);
+    font-weight: 900;
+    letter-spacing: 2px;
+    font-size: 19px;
+}
+
+.top-sub {
+    color: var(--muted);
+    font-size: 10px;
+    margin-left: 12px;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 12px;
+}
+
+.connection-dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    margin-right: 6px;
+}
+
+.user-label { color: #c5d6e8; }
+
+.logout-button {
+    border: 1px solid var(--border);
+    color: #c5d6e8;
+    background: #13243a;
+    padding: 7px 12px;
+    border-radius: 5px;
+}
+
+.main-layout {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 275px;
+}
+
+.left-panel, .right-panel {
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--panel);
+}
+
+.left-panel { border-right: 1px solid var(--border); }
+.right-panel { border-left: 1px solid var(--border); }
+
+.panel-section {
+    padding: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 13px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.stat-card {
+    padding: 12px 9px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.stat-number {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.tool-button {
+    width: 100%;
+    padding: 10px;
+    margin: 4px 0;
+    text-align: left;
+    color: #c9d8e8;
+    background: #112239;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.tool-button:hover {
+    border-color: var(--cyan);
+    color: white;
+}
+
+.map-area {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background: #071321;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+    background: #101e2d;
+}
+
+.map-overlay {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 500;
+    background: #091725eF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 11px;
+    color: #c3d6e8;
+    pointer-events: none;
+}
+
+.map-controls {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 500;
+    display: flex;
+    gap: 5px;
+}
+
+.map-controls button {
+    background: #0c1c2d;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 5px;
+    padding: 8px 10px;
+}
+
+.member-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.member {
+    background: #112239;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px;
+}
+
+.member-name {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.member-state {
+    color: var(--green);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.empty-state {
+    color: var(--muted);
+    font-size: 11px;
+    padding: 10px 0;
+}
+
+.selected-info {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.selected-info strong { color: #dceafa; }
+
+.bottom-panel {
+    min-height: 0;
+    background: #0a1726;
+    border-top: 1px solid var(--border);
+    overflow: auto;
+}
+
+.bottom-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--cyan);
+    letter-spacing: 1px;
+}
+
+.flight-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.flight-table th {
+    text-align: left;
+    color: var(--muted);
+    padding: 11px 15px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+.flight-table td {
+    padding: 10px 15px;
+    color: #c6d6e6;
+    border-bottom: 1px solid #17283b;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 12px;
+    color: var(--muted);
+    font-size: 10px;
+    background: #07111f;
+}
+
+.status-online { color: var(--green); }
+.status-offline { color: var(--red); }
+
+@media (max-width: 1000px) {
+    .main-layout { grid-template-columns: 190px minmax(0, 1fr); }
+    .right-panel { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GİRİŞ EKRANI -->
+<div class="login-screen" id="loginScreen">
+    <form class="login-card" id="loginForm">
+        <div class="logo">VATSKY</div>
+        <div class="login-subtitle">RADAR · ATC CONTROL CLIENT</div>
+
+        <label for="pilotId">PILOT ID / VID</label>
+        <input
+            id="pilotId"
+            type="text"
+            placeholder="VS06957756"
+            autocomplete="username"
+            maxlength="24"
+            required
+        >
+
+        <label for="password">ŞİFRE</label>
+        <input
+            id="password"
+            type="password"
+            placeholder="Hesap şifreniz"
+            autocomplete="current-password"
+            required
+        >
+
+        <button class="primary-button" id="loginButton" type="submit">
+            RADAR'A GİRİŞ YAP
+        </button>
+
+        <div class="login-message" id="loginMessage" role="status"></div>
+
+        <button class="forgot-link" id="forgotToggle" type="button">
+            Şifremi Unuttum
+        </button>
+
+        <div class="forgot-panel" id="forgotPanel">
+            <p>
+                VATSky hesabına kayıtlı e-posta adresini gir.
+                Hesabın için şifre sıfırlama bağlantısı gönderilecek.
+            </p>
+
+            <label for="forgotEmail">KAYITLI E-POSTA ADRESİ</label>
+            <input
+                id="forgotEmail"
+                type="email"
+                placeholder="ornek@gmail.com"
+                autocomplete="email"
+                maxlength="254"
+            >
+
+            <button class="primary-button" id="forgotButton" type="button">
+                SIFIRLAMA BAĞLANTISI GÖNDER
+            </button>
+
+            <button class="secondary-button" id="forgotCancel" type="button">
+                GERİ DÖN
+            </button>
+
+            <div class="forgot-message" id="forgotMessage" role="status"></div>
+        </div>
+
+        <div class="login-note">
+            Yalnızca yetkili ATC, süpervizör ve kurucu hesapları içindir.
+        </div>
+    </form>
+</div>
+
+<!-- RADAR UYGULAMASI -->
+<div class="workspace" id="appScreen">
+
+    <header class="topbar">
+        <div>
+            <span class="top-brand">VATSKY RADAR</span>
+            <span class="top-sub">AIR TRAFFIC CONTROL NETWORK</span>
+        </div>
+
+        <div class="top-right">
+            <span id="connectionText">
+                <span class="connection-dot"></span>
+                SUNUCU BEKLENİYOR
+            </span>
+            <span class="user-label" id="userLabel">Kullanıcı</span>
+            <button class="logout-button" id="logoutButton">ÇIKIŞ</button>
+        </div>
+    </header>
+
+    <main class="main-layout">
+
+        <aside class="left-panel">
+
+            <section class="panel-section">
+                <div class="section-title">NETWORK DURUMU</div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="pilotCount">0</div>
+                        <div class="stat-label">ONLINE ÜYE</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number" id="flightCount">0</div>
+                        <div class="stat-label">CANLI UÇAK</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number" id="atcCount">0</div>
+                        <div class="stat-label">AKTİF ATC</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-number" id="supCount">0</div>
+                        <div class="stat-label">SÜPERVİZÖR</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-title">RADAR ARAÇLARI</div>
+                <button class="tool-button" id="worldButton">◎ Dünya görünümü</button>
+                <button class="tool-button" id="istanbulButton">⌖ İstanbul görünümü</button>
+                <button class="tool-button" id="zoomInButton">＋ Yakınlaştır</button>
+                <button class="tool-button" id="zoomOutButton">－ Uzaklaştır</button>
+                <button class="tool-button" id="refreshButton">↻ Verileri yenile</button>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-title">SİSTEM BİLGİSİ</div>
+                <div class="selected-info">
+                    Sunucu: <strong id="serverStatus">Kontrol ediliyor</strong><br>
+                    Veritabanı: <strong id="databaseStatus">Kontrol ediliyor</strong><br>
+                    Simülatör: <strong>MSFS 2024 bağlantısı bekleniyor</strong>
+                </div>
+            </section>
+
+        </aside>
+
+        <section class="map-area">
+            <div id="map"></div>
+
+            <div class="map-overlay">
+                VATSKY NETWORK RADAR<br>
+                <span id="mapCoordinates">Koordinat bekleniyor</span>
+            </div>
+
+            <div class="map-controls">
+                <button id="mapWorldButton">DÜNYA</button>
+                <button id="mapIstanbulButton">İSTANBUL</button>
+            </div>
+        </section>
+
+        <aside class="right-panel">
+
+            <section class="panel-section">
+                <div class="section-title">SEÇİLİ TRAFİK</div>
+                <div class="selected-info" id="selectedInfo">
+                    Haritadan bir trafik seçildiğinde bilgiler burada görünecek.
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-title">AKTİF ATC</div>
+                <div class="member-list" id="atcList">
+                    <div class="empty-state">ATC bilgileri yükleniyor...</div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-title">SÜPERVİZÖRLER</div>
+                <div class="member-list" id="supList">
+                    <div class="empty-state">Personel bilgileri yükleniyor...</div>
+                </div>
+            </section>
+
+        </aside>
+
+    </main>
+
+    <section class="bottom-panel">
+        <div class="bottom-heading">
+            <span>UÇUŞ TRAFİĞİ / FLIGHT STRIPS</span>
+            <span id="flightTableStatus">MSFS BAĞLANTISI BEKLENİYOR</span>
+        </div>
+
+        <table class="flight-table">
+            <thead>
+                <tr>
+                    <th>CALLSIGN</th>
+                    <th>AIRCRAFT</th>
+                    <th>DEPARTURE</th>
+                    <th>ARRIVAL</th>
+                    <th>ALTITUDE</th>
+                    <th>SPEED</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="flightTableBody">
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            Henüz canlı uçak verisi yok. Pilot Panel ve MSFS 2024 bağlantısı tamamlandığında burada görünecek.
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer">
+        <span>VATSky Radar · Independent Virtual Aviation Network</span>
+        <span>SIMULATION ONLY · NOT REAL-WORLD ATC</span>
+    </footer>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="renderer.js"></script>
+
+</body>
+</html>
