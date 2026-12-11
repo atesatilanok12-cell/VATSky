@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VATSky | Pilot ve ATC Profilim</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
@@ -16,13 +15,9 @@ a,button{color:#fff;text-decoration:none}
 button{background:#13a8d0;border:0;border-radius:8px;padding:11px 16px;cursor:pointer;font-weight:bold}
 button:hover{background:#087fa5}
 button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#203a55}
-.danger{background:#a83248}
-.gold{background:#a87925}
+.secondary{background:#203a55}.danger{background:#a83248}.gold{background:#a87925}
 main{max-width:1150px;margin:35px auto;padding:0 20px}
-h1{margin-bottom:8px}
-h2{margin-top:0}
-h3{margin-top:0}
+h1{margin-bottom:8px}h2{margin-top:0}h3{margin-top:0}
 .muted{color:#9bb0c6;line-height:1.6}
 .card{background:#0e223b;border:1px solid #1c3c5b;border-radius:14px;padding:22px;margin:18px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
@@ -33,8 +28,7 @@ label{color:#b8cee1}
 .formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 table{width:100%;border-collapse:collapse;margin-top:15px}
 th,td{text-align:left;padding:12px;border-bottom:1px solid #29415b}
-th{color:#43d9ff}
-.tablewrap{overflow-x:auto}
+th{color:#43d9ff}.tablewrap{overflow-x:auto}
 .notice{background:#173b4e;padding:14px;border-radius:9px;color:#bcefff}
 .error{background:#512333;padding:14px;border-radius:9px;color:#ffb3c0}
 .success{background:#173e36;padding:14px;border-radius:9px;color:#a5f0cb}
@@ -44,10 +38,8 @@ th{color:#43d9ff}
 .rank-item.current{box-shadow:0 0 0 2px #43d9ff}
 .rank-icon{width:65px;height:65px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .rank-icon svg{width:100%;height:100%;overflow:visible}
-.rank-info{min-width:0}
-.rank-name{font-weight:bold;color:#fff;margin-bottom:6px}
-.rank-hours{font-size:13px;color:#9bb0c6}
-.rank-state{font-size:12px;color:#43d9ff;margin-top:5px}
+.rank-info{min-width:0}.rank-name{font-weight:bold;color:#fff;margin-bottom:6px}
+.rank-hours{font-size:13px;color:#9bb0c6}.rank-state{font-size:12px;color:#43d9ff;margin-top:5px}
 .current-rank{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#102e4a,#0b1d34);border:1px solid #276080;border-radius:13px;padding:18px;margin-bottom:18px}
 .current-rank .rank-icon{width:105px;height:105px}
 .current-rank h3{margin:0 0 7px;color:#43d9ff;font-size:21px}
@@ -55,8 +47,7 @@ th{color:#43d9ff}
 .planhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .plan-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .plan-actions input{max-width:180px;margin:0}
-.status{color:#43d9ff;font-weight:bold}
-.small{font-size:13px;color:#9bb0c6}
+.status{color:#43d9ff;font-weight:bold}.small{font-size:13px;color:#9bb0c6}
 .progress{height:12px;background:#071426;border-radius:20px;overflow:hidden;margin:12px 0}
 .progress-bar{height:100%;width:0;background:linear-gradient(90deg,#168eb9,#43d9ff);border-radius:20px;transition:width .3s}
 .atc-rank{border-color:#84652c;background:linear-gradient(135deg,#142c43,#102039)}
@@ -69,285 +60,238 @@ th{color:#43d9ff}
 .exam-question input{width:auto;margin:0 8px 0 0}
 .section-label{color:#43d9ff;font-size:13px;font-weight:bold;letter-spacing:1px;margin-bottom:10px}
 .staff-only{display:none}
-@media(max-width:600px){
-header{padding:15px}
-main{padding:0 13px}
-.card{padding:16px}
-th,td{padding:9px;font-size:13px}
-.current-rank .rank-icon{width:85px;height:85px}
-}
+@media(max-width:600px){header{padding:15px}main{padding:0 13px}.card{padding:16px}th,td{padding:9px;font-size:13px}.current-rank .rank-icon{width:85px;height:85px}}
 </style>
 </head>
-
 <body>
 <header>
-    <div class="logo">✈ VATSky</div>
-    <nav>
-        <a href="/">Ana Sayfa</a>
-        <button class="secondary" onclick="logout()">Çıkış Yap</button>
-    </nav>
+ <div class="logo">✈ VATSky</div>
+ <nav><a href="/">Ana Sayfa</a><button class="secondary" onclick="logout()">Çıkış Yap</button></nav>
 </header>
 
 <main>
-    <h1>Pilot Profilim</h1>
-    <p class="muted">VATSky pilot ve ATC kariyer merkezine hoş geldin.</p>
-    <div id="message" class="notice">Profil bilgileri yükleniyor...</div>
+<h1>Pilot Profilim</h1>
+<p class="muted">VATSky pilot ve ATC kariyer merkezine hoş geldin.</p>
+<div id="message" class="notice">Profil bilgileri yükleniyor...</div>
 
-    <section class="card">
-        <h2>Pilot Bilgileri</h2>
-        <div class="grid">
-            <div class="stat">Pilot ID<strong id="pilotId">-</strong></div>
-            <div class="stat">Kullanıcı adı<strong id="username">-</strong></div>
-            <div class="stat">Yetki<strong id="role">-</strong></div>
-            <div class="stat">Callsign<strong id="callsignDisplay">-</strong></div>
-        </div>
-    </section>
+<section class="card">
+<h2>Pilot Bilgileri</h2>
+<div class="grid">
+ <div class="stat">Pilot ID<strong id="pilotId">-</strong></div>
+ <div class="stat">Kullanıcı adı<strong id="username">-</strong></div>
+ <div class="stat">Yetki<strong id="role">-</strong></div>
+ <div class="stat">Callsign<strong id="callsignDisplay">-</strong></div>
+</div>
+</section>
 
-    <section class="card">
-        <h2>Profilini Düzenle</h2>
-        <form id="profileForm">
-            <label>Ad Soyad</label>
-            <input id="fullName" maxlength="60" placeholder="Adın ve soyadın">
-            <label>Callsign</label>
-            <input id="callsign" maxlength="15" placeholder="Örn: THY123">
-            <button type="submit">Profili Kaydet</button>
-        </form>
-    </section>
+<section class="card">
+<h2>Profilini Düzenle</h2>
+<form id="profileForm">
+<label>Ad Soyad</label><input id="fullName" maxlength="60" placeholder="Adın ve soyadın">
+<label>Callsign</label><input id="callsign" maxlength="15" placeholder="Örn: THY123">
+<button type="submit">Profili Kaydet</button>
+</form>
+</section>
 
-    <section class="card">
-        <h2>Pilot Kariyerim</h2>
-        <div class="grid">
-            <div class="stat">Toplam Uçuş<strong id="flightCount">0</strong></div>
-            <div class="stat">Uçuş Saati<strong id="flightHours">0</strong></div>
-            <div class="stat">Toplam XP<strong id="totalXp">0</strong></div>
-            <div class="stat">Rütbem<strong id="rank">Yeni Pilot</strong></div>
-        </div>
-        <div style="margin-top:20px">
-            <div class="current-rank">
-                <div class="rank-icon" id="currentRankIcon"></div>
-                <div>
-                    <h3 id="currentRankName">Yeni Pilot</h3>
-                    <div class="muted" id="currentRankDescription">VATSky kariyerine hoş geldin!</div>
-                </div>
-            </div>
-            <p class="muted" id="nextRank">Bir sonraki rütbe: 5 saat</p>
-        </div>
-    </section>
+<section class="card">
+<h2>Pilot Kariyerim</h2>
+<div class="grid">
+ <div class="stat">Toplam Uçuş<strong id="flightCount">0</strong></div>
+ <div class="stat">Uçuş Saati<strong id="flightHours">0</strong></div>
+ <div class="stat">Toplam XP<strong id="totalXp">0</strong></div>
+ <div class="stat">Rütbem<strong id="rank">FS0</strong></div>
+</div>
+<div style="margin-top:20px">
+ <div class="current-rank">
+  <div class="rank-icon" id="currentRankIcon"></div>
+  <div><h3 id="currentRankName">FS0 · Başlangıç Pilotu</h3><div class="muted" id="currentRankDescription">VATSky kariyerine hoş geldin!</div></div>
+ </div>
+ <p class="muted" id="nextRank">Sonraki rütbe: FS1 · 20 saat</p>
+</div>
+</section>
 
-    <section class="card">
-        <h2>VATSky Pilot Rütbe Sistemi</h2>
-        <p class="muted">Uçuş saatlerini artır, yeni pilot rütbelerinin kilidini aç.</p>
-        <div class="rank-list" id="rankList"></div>
-    </section>
+<section class="card">
+<h2>VATSky Pilot Rütbe Sistemi</h2>
+<p class="muted">Pilot rütbeleri toplam onaylanmış uçuş saatine göre belirlenir.</p>
+<div class="rank-list" id="rankList"></div>
+<div class="notice" style="margin-top:15px">
+<strong>Pilot kariyer kuralları</strong>
+<p>FS0: Başlangıç rütbesi.</p>
+<p>FS1: 20 toplam uçuş saati, sınavsız otomatik terfi.</p>
+<p>FS2: 30 toplam uçuş saati, sınavsız otomatik terfi.</p>
+<p>FS3: 50 toplam uçuş saati, 70/100 sınav ve kurucu onayı.</p>
+</div>
+<div id="pilotExamNotice" class="notice" style="margin-top:12px">
+FS3 sınavı için sunucu tarafı entegrasyonu bekleniyor. Bu bölüm hazır olana kadar sınav sonucu veya rütbe değişikliği yapılmaz.
+</div>
+</section>
 
-    <!-- ATC KARİYER MERKEZİ -->
-    <section class="card" id="atcCareer">
-        <div class="section-label">VATSKY ATC CAREER</div>
-        <h2>ATC Kariyer Merkezi</h2>
-        <p class="muted">Kontrolör kariyerini geliştir, sınavları geç ve yeni kontrol pozisyonlarının kilidini aç.</p>
+<section class="card" id="atcCareer">
+<div class="section-label">VATSKY ATC CAREER</div>
+<h2>ATC Kariyer Merkezi</h2>
+<p class="muted">Kontrolör kariyerini geliştir, sınavları geç ve yeni kontrol pozisyonlarının kilidini aç.</p>
+<div id="atcMessage" class="notice">ATC kariyer bilgileri yükleniyor...</div>
+<div class="current-rank atc-rank" style="margin-top:18px">
+ <div class="rank-icon" id="atcCurrentIcon"></div>
+ <div>
+  <h3 id="atcCurrentRank">AS1 · Trainee</h3>
+  <div class="muted" id="atcCurrentDescription">ATC kariyerine hoş geldin.</div>
+  <div class="atc-position" id="atcCurrentPosition">Pozisyon: Henüz yetki yok</div>
+ </div>
+</div>
+<div class="grid">
+ <div class="stat">Toplam ATC Saati<strong id="atcHours">0.0</strong></div>
+ <div class="stat">Mevcut Rütbe<strong id="atcRankShort">AS1</strong></div>
+ <div class="stat">Sonraki Rütbe<strong id="atcNextRank">AS2</strong></div>
+ <div class="stat">Kalan Saat<strong id="atcRemaining">40</strong></div>
+</div>
+<div style="margin-top:22px">
+ <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <strong id="atcProgressTitle">AS2 için ilerleme</strong>
+  <span class="small" id="atcProgressText">0 / 40 saat</span>
+ </div>
+ <div class="progress"><div class="progress-bar" id="atcProgressBar"></div></div>
+ <p class="small" id="atcNextDescription">AS2 sınavı için gerekli ATC saatlerini tamamla.</p>
+</div>
+</section>
 
-        <div id="atcMessage" class="notice">ATC kariyer bilgileri yükleniyor...</div>
+<section class="card">
+<h2>ATC Rütbe ve Yetki Sistemi</h2>
+<p class="muted">Saat şartı ve sınav tamamlanırsa terfi başvurusu kurucu onayına gönderilir.</p>
+<div class="rank-list" id="atcRankList"></div>
+</section>
 
-        <div class="current-rank atc-rank" style="margin-top:18px">
-            <div class="rank-icon" id="atcCurrentIcon"></div>
-            <div>
-                <h3 id="atcCurrentRank">AS1 · Trainee</h3>
-                <div class="muted" id="atcCurrentDescription">ATC kariyerine hoş geldin.</div>
-                <div class="atc-position" id="atcCurrentPosition">Pozisyon: Henüz yetki yok</div>
-            </div>
-        </div>
+<section class="card">
+<h2>ATC Görev Merkezi</h2>
+<p class="muted">ATC görev süreni buradan başlatabilir ve bitirebilirsin. Gerçek kontrolör bağlantısı VATSky Radar ile sağlanacaktır.</p>
+<div class="grid">
+ <div class="stat">Görev Durumu<strong id="atcDutyStatus">Çevrimdışı</strong></div>
+ <div class="stat">Bu Oturum<strong id="atcDutyTimer">00:00:00</strong></div>
+</div>
+<div class="plan-actions">
+ <button id="atcStartButton" onclick="startAtcDuty()">ATC Görevini Başlat</button>
+ <button class="danger" id="atcEndButton" onclick="endAtcDuty()" disabled>Görevi Bitir</button>
+</div>
+<p class="small">Görev süresi sunucu oturumuna göre hesaplanır. Gerçek ATC çevrimiçi doğrulaması VATSky Radar bağlantısıyla yapılacaktır.</p>
+</section>
 
-        <div class="grid">
-            <div class="stat">Toplam ATC Saati<strong id="atcHours">0.0</strong></div>
-            <div class="stat">Mevcut Rütbe<strong id="atcRankShort">AS1</strong></div>
-            <div class="stat">Sonraki Rütbe<strong id="atcNextRank">AS2</strong></div>
-            <div class="stat">Kalan Saat<strong id="atcRemaining">40</strong></div>
-        </div>
+<section class="card">
+<h2>ATC Sınav Merkezi</h2>
+<p class="muted">Sınavlar yalnızca mevcut rütbene ve toplam ATC saatine göre açılır. Geçme notu 70/100'dür.</p>
+<div class="formgrid">
+ <div><label>Sınav seç</label><select id="examRank"><option value="">Önce bilgiler yüklensin</option></select></div>
+ <div style="display:flex;align-items:end"><button type="button" id="loadExamButton" onclick="loadAtcExam()" disabled>Sınava Gir</button></div>
+</div>
+<div id="examArea"><p class="muted">Sınava başlamak için uygun olduğun bir sınav açılacaktır.</p></div>
+</section>
 
-        <div style="margin-top:22px">
-            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-                <strong id="atcProgressTitle">AS2 için ilerleme</strong>
-                <span class="small" id="atcProgressText">0 / 40 saat</span>
-            </div>
-            <div class="progress"><div class="progress-bar" id="atcProgressBar"></div></div>
-            <p class="small" id="atcNextDescription">AS2 sınavı için gerekli ATC saatlerini tamamla.</p>
-        </div>
-    </section>
+<section class="card">
+<h2>ATC Terfi Geçmişim</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Hedef Rütbe</th><th>Durum</th><th>Tarih</th></tr></thead>
+<tbody id="atcPromotionHistory"><tr><td colspan="3">Terfi geçmişi yükleniyor...</td></tr></tbody>
+</table></div>
+</section>
 
-    <section class="card">
-        <h2>ATC Rütbe ve Yetki Sistemi</h2>
-        <p class="muted">Saat şartı ve sınavı tamamlamak terfi başvurusu yapmanı sağlar. Pozisyon yetkisi kurucu onayıyla açılır.</p>
-        <div class="rank-list" id="atcRankList"></div>
-    </section>
+<section class="card staff-only" id="founderPanel">
+<div class="section-label">FOUNDER CONTROL</div>
+<h2>Kurucu ATC Yönetim Paneli</h2>
+<p class="muted">Bekleyen terfi başvurularını incele ve eğitmen notu oluştur.</p>
+<h3>Bekleyen Terfiler</h3>
+<div id="pendingPromotions"><p class="muted">Başvurular yükleniyor...</p></div>
+<h3 style="margin-top:25px">Eğitmen Saati Ekle</h3>
+<p class="small">Eğitmen notları yalnızca kurucu tarafından kaydedilebilir.</p>
+<form id="instructorNoteForm">
+<label>Pilot ID</label><input id="notePilotId" required placeholder="VS00000000">
+<label>Eklenen süre (dakika)</label><input id="noteMinutes" type="number" min="1" max="600" required placeholder="60">
+<label>Eğitmen notu</label><textarea id="noteText" rows="3" maxlength="500" required placeholder="Eğitim ve değerlendirme açıklaması"></textarea>
+<button type="submit">Eğitmen Notunu Kaydet</button>
+</form>
+<div id="founderMessage" class="notice">Kurucu işlemleri burada görüntülenir.</div>
+</section>
 
-    <section class="card">
-        <h2>ATC Görev Merkezi</h2>
-        <p class="muted">ATC görev süreni buradan başlatabilir ve bitirebilirsin. Gerçek kontrolör bağlantısı ve yetkili pozisyon doğrulaması henüz Pilot Panel/Radar bağlantısına bağlı değildir.</p>
-        <div class="grid">
-            <div class="stat">Görev Durumu<strong id="atcDutyStatus">Çevrimdışı</strong></div>
-            <div class="stat">Bu Oturum<strong id="atcDutyTimer">00:00:00</strong></div>
-        </div>
-        <div class="plan-actions">
-            <button id="atcStartButton" onclick="startAtcDuty()">ATC Görevini Başlat</button>
-            <button class="danger" id="atcEndButton" onclick="endAtcDuty()" disabled>Görevi Bitir</button>
-        </div>
-        <p class="small">Görev süresi sunucu oturumuna göre hesaplanır. Gerçek ATC çevrimiçi doğrulaması daha sonra VATSky Radar ile yapılacaktır.</p>
-    </section>
+<section class="card">
+<h2>Yeni Uçuş Planı Oluştur</h2>
+<p class="muted">Uçuş bilgilerini girerek VATSky uçuş planını oluştur.</p>
+<form id="planForm">
+<div class="formgrid">
+ <div><label>Callsign</label><input id="planCallsign" required maxlength="15" placeholder="THY123"></div>
+ <div><label>Uçak Tipi</label><input id="planAircraft" required maxlength="60" placeholder="Airbus A320"></div>
+ <div><label>Kalkış ICAO</label><input id="planDeparture" required maxlength="4" placeholder="LTFM"></div>
+ <div><label>Varış ICAO</label><input id="planArrival" required maxlength="4" placeholder="LTAC"></div>
+ <div><label>Uçuş Seviyesi (feet)</label><input id="planAltitude" type="number" min="0" max="60000" value="35000"></div>
+ <div><label>Uçuş Rotası</label><input id="planRoute" maxlength="500" placeholder="Örn: TURNA UL607"></div>
+</div>
+<button type="submit">Uçuş Planını Oluştur</button>
+</form>
+</section>
 
-    <section class="card">
-        <h2>ATC Sınav Merkezi</h2>
-        <p class="muted">Gerekli toplam ATC saatine ulaştığında ilgili rütbenin sınavına girebilirsin. Geçme notu 70/100'dür.</p>
-        <div class="formgrid">
-            <div>
-                <label>Sınav seç</label>
-                <select id="examRank">
-                    <option value="AS2">AS2 – Ground</option>
-                    <option value="AS3">AS3 – Tower</option>
-                    <option value="AS4">AS4 – Approach</option>
-                    <option value="AS5">AS5 – Center</option>
-                </select>
-            </div>
-            <div style="display:flex;align-items:end">
-                <button type="button" onclick="loadAtcExam()">Sınava Gir</button>
-            </div>
-        </div>
-        <div id="examArea">
-            <p class="muted">Sınava başlamak için bir rütbe seçip Sınava Gir butonuna bas.</p>
-        </div>
-    </section>
+<section class="card">
+<h2>Uçuş Planlarım</h2><div id="planList"><p class="muted">Uçuş planları yükleniyor...</p></div>
+</section>
 
-    <section class="card">
-        <h2>ATC Terfi Geçmişim</h2>
-        <div class="tablewrap">
-            <table>
-                <thead><tr><th>Hedef Rütbe</th><th>Durum</th><th>Tarih</th></tr></thead>
-                <tbody id="atcPromotionHistory">
-                    <tr><td colspan="3">Terfi geçmişi yükleniyor...</td></tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <!-- Kurucu alanı -->
-    <section class="card staff-only" id="founderPanel">
-        <div class="section-label">FOUNDER CONTROL</div>
-        <h2>Kurucu ATC Yönetim Paneli</h2>
-        <p class="muted">Bekleyen terfi başvurularını incele ve eğitmen notu oluştur.</p>
-
-        <h3>Bekleyen Terfiler</h3>
-        <div id="pendingPromotions"><p class="muted">Başvurular yükleniyor...</p></div>
-
-        <h3 style="margin-top:25px">Eğitmen Saati Ekle</h3>
-        <p class="small">Eğitmen notları yalnızca kurucu tarafından kaydedilebilir.</p>
-        <form id="instructorNoteForm">
-            <label>Pilot ID</label>
-            <input id="notePilotId" required placeholder="VS00000000">
-            <label>Eklenen süre (dakika)</label>
-            <input id="noteMinutes" type="number" min="1" max="600" required placeholder="60">
-            <label>Eğitmen notu</label>
-            <textarea id="noteText" rows="3" maxlength="500" required placeholder="Eğitim ve değerlendirme açıklaması"></textarea>
-            <button type="submit">Eğitmen Notunu Kaydet</button>
-        </form>
-        <div id="founderMessage" class="notice">Kurucu işlemleri burada görüntülenir.</div>
-    </section>
-
-    <section class="card">
-        <h2>Yeni Uçuş Planı Oluştur</h2>
-        <p class="muted">Uçuş bilgilerini girerek VATSky uçuş planını oluştur.</p>
-        <form id="planForm">
-            <div class="formgrid">
-                <div><label>Callsign</label><input id="planCallsign" required maxlength="15" placeholder="THY123"></div>
-                <div><label>Uçak Tipi</label><input id="planAircraft" required maxlength="60" placeholder="Airbus A320"></div>
-                <div><label>Kalkış ICAO</label><input id="planDeparture" required maxlength="4" placeholder="LTFM"></div>
-                <div><label>Varış ICAO</label><input id="planArrival" required maxlength="4" placeholder="LTAC"></div>
-                <div><label>Uçuş Seviyesi (feet)</label><input id="planAltitude" type="number" min="0" max="60000" value="35000"></div>
-                <div><label>Uçuş Rotası</label><input id="planRoute" maxlength="500" placeholder="Örn: TURNA UL607"></div>
-            </div>
-            <button type="submit">Uçuş Planını Oluştur</button>
-        </form>
-    </section>
-
-    <section class="card">
-        <h2>Uçuş Planlarım</h2>
-        <div id="planList"><p class="muted">Uçuş planları yükleniyor...</p></div>
-    </section>
-
-    <section class="card">
-        <h2>Onaylanmış Uçuş Geçmişim</h2>
-        <div class="tablewrap">
-            <table>
-                <thead><tr><th>Uçuş</th><th>Rota</th><th>Uçak</th><th>Süre</th><th>XP</th><th>İşlem</th></tr></thead>
-                <tbody id="flightHistory"><tr><td colspan="6">Uçuşlar yükleniyor</td></tr></tbody>
-            </table>
-        </div>
-    </section>
+<section class="card">
+<h2>Onaylanmış Uçuş Geçmişim</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Uçuş</th><th>Rota</th><th>Uçak</th><th>Süre</th><th>XP</th><th>İşlem</th></tr></thead>
+<tbody id="flightHistory"><tr><td colspan="6">Uçuşlar yükleniyor</td></tr></tbody>
+</table></div>
+</section>
 </main>
 
 <script>
 const token=localStorage.getItem("vatsky_token");
-if(!token) window.location.href="/";
+if(!token)window.location.href="/";
 
-let pilotData=null;
-let flightsData=[];
-let plansData=[];
-let atcData=null;
-let currentExam=null;
-let dutyStartedAt=null;
-let dutyTimerInterval=null;
-let heartbeatInterval=null;
+let pilotData=null,flightsData=[],plansData=[],atcData=null,currentExam=null;
+let dutyStartedAt=null,dutyTimerInterval=null,heartbeatInterval=null;
 
 const atcRanks=[
  {rank:"AS1",name:"Trainee",position:"Yetkisiz",hours:0,type:1,description:"ATC kariyerine başlangıç."},
- {rank:"AS2",name:"Ground Controller",position:"Ground",hours:40,type:2,description:"Yer kontrol pozisyonu."},
- {rank:"AS3",name:"Tower Controller",position:"Tower",hours:70,type:3,description:"Kule kontrol pozisyonu."},
- {rank:"AS4",name:"Approach Controller",position:"Approach",hours:80,type:4,description:"Yaklaşma kontrol pozisyonu."},
- {rank:"AS5",name:"Center Controller",position:"Center",hours:150,type:5,description:"Merkez kontrol pozisyonu."}
+ {rank:"AS2",name:"Ground Controller",position:"Ground",hours:40,type:2,description:"Ground kontrol pozisyonu."},
+ {rank:"AS3",name:"Tower Controller",position:"Tower",hours:70,type:3,description:"Tower kontrol pozisyonu."},
+ {rank:"AS4",name:"Approach Controller",position:"Approach",hours:80,type:4,description:"Approach kontrol pozisyonu."},
+ {rank:"AS5",name:"Center Controller",position:"Center",hours:150,type:5,description:"Center kontrol pozisyonu."}
+];
+
+const pilotRanks=[
+ {rank:"FS0",name:"Başlangıç Pilotu",hours:0,type:"beginner",description:"VATSky kariyerine hoş geldin."},
+ {rank:"FS1",name:"Öğrenci Pilot",hours:20,type:"student",description:"İlk 20 uçuş saatini tamamladın."},
+ {rank:"FS2",name:"Deneyimli Pilot",hours:30,type:"private",description:"30 toplam uçuş saatine ulaştın."},
+ {rank:"FS3",name:"Kıdemli Pilot",hours:50,type:"commercial",description:"50 saat ve FS3 sınavı ile en üst pilot rütbesine ulaşabilirsin."}
 ];
 
 function showMessage(text,type="notice"){
- const el=document.getElementById("message");
- el.className=type;
- el.textContent=text;
+ const el=document.getElementById("message");el.className=type;el.textContent=text;
 }
 function showAtcMessage(text,type="notice"){
- const el=document.getElementById("atcMessage");
- el.className=type;
- el.textContent=text;
+ const el=document.getElementById("atcMessage");el.className=type;el.textContent=text;
 }
 function escapeHTML(value){
- return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+ return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 async function api(url,options={}){
  const response=await fetch(url,{
   ...options,
-  headers:{
-   "Content-Type":"application/json",
-   "Authorization":"Bearer "+token,
-   ...(options.headers||{})
-  }
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token,...(options.headers||{})}
  });
  const data=await response.json().catch(()=>({}));
  if(response.status===401){logout();throw new Error(data.error||"Tekrar giriş yapmalısın.");}
- if(!response.ok) throw new Error(data.error||data.message||"Bir hata oluştu.");
+ if(!response.ok)throw new Error(data.error||data.message||"Bir hata oluştu.");
  return data;
 }
 
 /* PİLOT APOLETLERİ */
 function makeBadge(type){
- const designs={beginner:0,student:1,private:2,commercial:3,captain:4,senior:5,legend:6};
- const count=designs[type]||0;
+ const designs={beginner:0,student:1,private:2,commercial:3};
+ const count=designs[type]??0;
  let stripes="";
- for(let i=0;i<count&&i<4;i++){
-  stripes+=`<rect x="20" y="${43+i*10}" width="60" height="5" rx="2" fill="#e0b64f"/>`;
- }
- let stars="";
- if(count===5)stars='<text x="50" y="34" text-anchor="middle" font-size="17" fill="#f5cf70">★</text>';
- if(count===6)stars='<text x="40" y="34" text-anchor="middle" font-size="16" fill="#f5cf70">★</text><text x="60" y="34" text-anchor="middle" font-size="16" fill="#f5cf70">★</text>';
+ for(let i=0;i<count&&i<4;i++)stripes+=`<rect x="20" y="${43+i*10}" width="60" height="5" rx="2" fill="#e0b64f"/>`;
  return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
  <defs><linearGradient id="pilotGold" x2="0" y2="1"><stop stop-color="#fff2bd"/><stop offset=".5" stop-color="#e0b64f"/><stop offset="1" stop-color="#a87520"/></linearGradient></defs>
  <path d="M16 15 Q50 2 84 15 L84 82 Q50 105 16 82Z" fill="#101722" stroke="#8995a3" stroke-width="2"/>
  <path d="M21 20 Q50 9 79 20 L79 78 Q50 96 21 78Z" fill="none" stroke="#526071"/>
- ${stars}${stripes}</svg>`;
+ ${stripes}</svg>`;
 }
 
 /* ÖZGÜN VATSKY ATC ARMALARI */
@@ -355,131 +299,128 @@ function makeAtcBadge(level){
  const colors=["#9baec0","#c5d4e2","#d9c18a","#e8bd61","#ffe2a0"];
  const color=colors[Math.max(0,Math.min(4,level-1))];
  let bars="";
- for(let i=0;i<level;i++){
-  bars+=`<path d="M23 ${47+i*9} L77 ${47+i*9}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`;
- }
+ for(let i=0;i<level;i++)bars+=`<path d="M23 ${47+i*9} L77 ${47+i*9}" stroke="${color}" stroke-width="6" stroke-linecap="round"/>`;
  let stars="";
  if(level>=4)stars+='<path d="M50 20 L53 27 L61 28 L55 34 L57 42 L50 38 L43 42 L45 34 L39 28 L47 27Z" fill="#f5d47e"/>';
  if(level>=5)stars+='<path d="M32 29 L34 34 L40 35 L35 39 L36 45 L32 42 L27 45 L28 39 L24 35 L30 34Z" fill="#f5d47e"/><path d="M68 29 L70 34 L76 35 L71 39 L72 45 L68 42 L63 45 L64 39 L60 35 L66 34Z" fill="#f5d47e"/>';
  return `<svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
- <defs>
- <linearGradient id="atcFabric${level}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#30465b"/><stop offset=".5" stop-color="#091421"/><stop offset="1" stop-color="#24394d"/></linearGradient>
- <linearGradient id="atcMetal${level}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff1bd"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="#86632c"/></linearGradient>
- </defs>
+ <defs><linearGradient id="atcFabric${level}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#30465b"/><stop offset=".5" stop-color="#091421"/><stop offset="1" stop-color="#24394d"/></linearGradient></defs>
  <path d="M13 15 Q50 0 87 15 L87 80 Q50 106 13 80Z" fill="url(#atcFabric${level})" stroke="${color}" stroke-width="2.5"/>
- <path d="M19 20 Q50 8 81 20 L81 76 Q50 96 19 76Z" fill="none" stroke="#63788b" stroke-width="1"/>
- <path d="M19 20 Q50 8 81 20" fill="none" stroke="${color}" stroke-width="2"/>
- ${stars}${bars}
- <path d="M13 80 Q50 106 87 80" fill="none" stroke="${color}" stroke-width="2"/>
+ <path d="M19 20 Q50 8 81 20 L81 76 Q50 96 19 76Z" fill="none" stroke="#63788b"/>
+ ${stars}${bars}<path d="M13 80 Q50 106 87 80" fill="none" stroke="${color}" stroke-width="2"/>
  </svg>`;
 }
 
-const ranks=[
- {name:"Yeni Pilot",hours:0,type:"beginner",description:"VATSky kariyerine hoş geldin."},
- {name:"Öğrenci Pilot",hours:5,type:"student",description:"İlk pilotluk deneyimlerini kazanıyorsun."},
- {name:"Özel Pilot",hours:15,type:"private",description:"İki şeritli apolet seviyesine ulaştın."},
- {name:"Ticari Pilot",hours:40,type:"commercial",description:"Üç şeritli pilot seviyesine ulaştın."},
- {name:"Kaptan Pilot",hours:250,type:"captain",description:"Dört şeritli kaptan apoletini kazandın."},
- {name:"Kıdemli Kaptan Pilot",hours:500,type:"senior",description:"Kıdemli kaptan apoletini kazandın."},
- {name:"Efsane Pilot",hours:1000,type:"legend",description:"VATSky'nin en üst pilot rütbesine ulaştın!"}
-];
-
-function getRank(hours){
- let current=ranks[0];
- for(const rank of ranks)if(hours>=rank.hours)current=rank;
- return current;
+function getPilotRank(hours){
+ if(hours>=50)return pilotRanks[3];
+ if(hours>=30)return pilotRanks[2];
+ if(hours>=20)return pilotRanks[1];
+ return pilotRanks[0];
 }
-function renderRanks(hours){
- const current=getRank(hours);
- const next=ranks.find(rank=>rank.hours>hours);
- document.getElementById("rankList").innerHTML=ranks.map(rank=>{
-  const unlocked=hours>=rank.hours;
-  const isCurrent=rank.name===current.name;
-  return `<div class="rank-item ${unlocked?"unlocked":""} ${isCurrent?"current":""}">
-   <div class="rank-icon">${makeBadge(rank.type)}</div>
-   <div class="rank-info"><div class="rank-name">${escapeHTML(rank.name)}</div>
-   <div class="rank-hours">${rank.hours} saat gerekli</div>
-   <div class="rank-state">${unlocked?"✓ Kazanıldı":"🔒 Kilitli"}${isCurrent?" · Mevcut rütben":""}</div></div>
-  </div>`;
+function renderPilotRanks(hours){
+ const current=getPilotRank(hours);
+ document.getElementById("rankList").innerHTML=pilotRanks.map((r,i)=>{
+  const reached=hours>=r.hours&&r.rank!=="FS3";
+  const isCurrent=r.rank===current.rank;
+  const state=r.rank==="FS3"?(hours>=50?"Saat şartı tamamlandı · Sınav ve kurucu onayı gerekli":"Kilitli"):reached?"✓ Kazanıldı":"🔒 Kilitli";
+  return `<div class="rank-item ${reached?"unlocked":""} ${isCurrent?"current":""}">
+   <div class="rank-icon">${makeBadge(r.type)}</div><div class="rank-info">
+   <div class="rank-name">${r.rank} · ${r.name}</div>
+   <div class="rank-hours">${r.hours} toplam uçuş saati</div>
+   <div class="rank-state">${state}${isCurrent?" · Mevcut rütben":""}</div></div></div>`;
  }).join("");
- document.getElementById("rank").textContent=current.name;
- document.getElementById("currentRankName").textContent=current.name;
- document.getElementById("currentRankDescription").textContent=current.description;
- document.getElementById("currentRankIcon").innerHTML=makeBadge(current.type);
- document.getElementById("nextRank").textContent=next
-  ?`Sonraki rütbe: ${next.name} · ${next.hours} saat gerekiyor. Kalan: ${Math.max(0,next.hours-hours).toFixed(1)} saat.`
-  :"Tebrikler! VATSky Efsane Pilot rütbesine ulaştın!";
+
+ const displayRank=hours>=50?"FS2":current.rank;
+ document.getElementById("rank").textContent=displayRank;
+ document.getElementById("currentRankName").textContent=displayRank+" · "+(displayRank==="FS2"?"Deneyimli Pilot":current.name);
+ document.getElementById("currentRankDescription").textContent=hours>=50
+  ?"FS3 için sınavı geçmen ve kurucu onayı alman gerekiyor."
+  :current.description;
+ document.getElementById("currentRankIcon").innerHTML=makeBadge(hours>=50?"private":current.type);
+ const next=pilotRanks.find(r=>r.hours>hours);
+ document.getElementById("nextRank").textContent=hours>=50
+  ?"FS3: Sınav 70/100 ve kurucu onayı gerekli."
+  :next?`Sonraki rütbe: ${next.rank} · ${next.hours} saat. Kalan: ${(next.hours-hours).toFixed(1)} saat.`
+  :"FS3 şartları tamamlandı.";
+ document.getElementById("pilotExamNotice").textContent=hours>=50
+  ?"50 saat şartını tamamladın. FS3 sınavı ve kurucu onayı sunucu tarafında etkinleştirildiğinde başvurabileceksin."
+  :"FS3 sınavına girebilmek için toplam 50 uçuş saatine ulaşmalısın.";
 }
 
-/* ATC KARİYER EKRANI */
+/* ATC KARIYERİ */
 function renderAtc(data){
- atcData=data;
- const rank=String(data.rank||"AS1").toUpperCase();
+ const profile=data.profile||data;
+ atcData={...data,profile};
+ const rank=String(profile.rank||"AS1").toUpperCase();
  const current=atcRanks.find(x=>x.rank===rank)||atcRanks[0];
- const hours=Number(data.totalHours??data.total_hours??data.hours)||0;
- const next=atcRanks.find(x=>x.hours>hours&&atcRanks.indexOf(x)>atcRanks.indexOf(current));
- const required=next?next.hours:current.hours;
- const previous=next?current.hours:0;
- const progress=next?Math.max(0,Math.min(100,((hours-previous)/(next.hours-previous))*100)):100;
+ const hours=Number(profile.totalHours??profile.total_hours??0);
+ const currentIndex=atcRanks.indexOf(current);
+ const next=currentIndex<atcRanks.length-1?atcRanks[currentIndex+1]:null;
+ const remaining=next?Math.max(0,next.hours-hours):0;
+ const progress=next?Math.min(100,Math.max(0,(hours/next.hours)*100)):100;
 
  document.getElementById("atcCurrentIcon").innerHTML=makeAtcBadge(current.type);
  document.getElementById("atcCurrentRank").textContent=current.rank+" · "+current.name;
  document.getElementById("atcCurrentDescription").textContent=current.description;
- document.getElementById("atcCurrentPosition").textContent="Pozisyon: "+(data.activePosition||data.active_position||"Henüz yetki yok");
+ document.getElementById("atcCurrentPosition").textContent="Pozisyon: "+(profile.activePosition||profile.active_position||"Henüz yetki yok");
  document.getElementById("atcHours").textContent=hours.toFixed(1);
  document.getElementById("atcRankShort").textContent=current.rank;
  document.getElementById("atcNextRank").textContent=next?next.rank:"AS5 tamamlandı";
- document.getElementById("atcRemaining").textContent=next?Math.max(0,next.hours-hours).toFixed(1):"0";
+ document.getElementById("atcRemaining").textContent=remaining.toFixed(1);
  document.getElementById("atcProgressTitle").textContent=next?next.rank+" için ilerleme":"En üst rütbeye ulaştın";
  document.getElementById("atcProgressText").textContent=next?hours.toFixed(1)+" / "+next.hours+" saat":"AS5";
  document.getElementById("atcProgressBar").style.width=progress+"%";
  document.getElementById("atcNextDescription").textContent=next
-  ?next.hours+" toplam ATC saati ve 70/100 sınav puanı gerekli. Terfi kurucu onayıyla tamamlanır."
+  ?`${next.hours} toplam ATC saati ve 70/100 sınav puanı gerekli. Terfi kurucu onayıyla tamamlanır.`
   :"Center rütbesine ulaştın.";
 
  document.getElementById("atcRankList").innerHTML=atcRanks.map(item=>{
-  const unlocked=atcRanks.indexOf(item)<=atcRanks.indexOf(current);
-  const isCurrent=item.rank===current.rank;
-  return `<div class="rank-item ${unlocked?"unlocked":""} ${isCurrent?"current":""}">
-   <div class="rank-icon">${makeAtcBadge(item.type)}</div>
-   <div class="rank-info">
-    <div class="rank-name">${item.rank} · ${item.name}</div>
-    <div class="rank-hours">${item.hours===0?"Başlangıç":item.hours+" toplam ATC saati"}</div>
-    <div class="rank-hours">Pozisyon: ${item.position}</div>
-    <div class="rank-state">${unlocked?"✓ Açıldı":"🔒 Kilitli"}${isCurrent?" · Mevcut rütben":""}</div>
-   </div>
-  </div>`;
+  const unlocked=atcRanks.indexOf(item)<=currentIndex;
+  return `<div class="rank-item ${unlocked?"unlocked":""} ${item.rank===current.rank?"current":""}">
+   <div class="rank-icon">${makeAtcBadge(item.type)}</div><div class="rank-info">
+   <div class="rank-name">${item.rank} · ${item.name}</div>
+   <div class="rank-hours">${item.hours===0?"Başlangıç":item.hours+" toplam ATC saati"}</div>
+   <div class="rank-hours">Pozisyon: ${item.position}</div>
+   <div class="rank-state">${unlocked?"✓ Açıldı":"🔒 Kilitli"}${item.rank===current.rank?" · Mevcut rütben":""}</div>
+   </div></div>`;
  }).join("");
+
+ // Sadece mevcut rütbenin bir sonraki sınavını ve saat şartı tamamlandıysa göster.
+ const select=document.getElementById("examRank");
+ select.innerHTML="";
+ if(next){
+  const option=document.createElement("option");
+  option.value=next.rank;
+  option.textContent=`${next.rank} – ${next.position} (${next.hours} saat)`;
+  select.appendChild(option);
+  const eligible=hours>=next.hours;
+  document.getElementById("loadExamButton").disabled=!eligible;
+  if(!eligible){
+   const opt=document.createElement("option");
+   opt.value="";opt.textContent=`Sınav için ${(next.hours-hours).toFixed(1)} saat daha gerekli`;
+   select.appendChild(opt);
+  }
+ }else{
+  select.innerHTML='<option value="">Tüm ATC rütbeleri tamamlandı</option>';
+  document.getElementById("loadExamButton").disabled=true;
+ }
 
  const promotions=Array.isArray(data.promotions)?data.promotions:[];
  const tbody=document.getElementById("atcPromotionHistory");
- if(!promotions.length){
-  tbody.innerHTML='<tr><td colspan="3">Henüz terfi başvurun bulunmuyor.</td></tr>';
- }else{
-  tbody.innerHTML=promotions.map(p=>{
-   const state={pending:"Kurucu onayı bekliyor",approved:"Onaylandı",rejected:"Reddedildi"}[p.status]||p.status||"-";
-   return `<tr><td>${escapeHTML(p.target_rank||p.targetRank||"-")}</td><td>${escapeHTML(state)}</td><td>${escapeHTML(p.created_at?new Date(p.created_at).toLocaleDateString("tr-TR"):"-")}</td></tr>`;
-  }).join("");
- }
-
- const session=data.activeSession||data.active_session;
- if(session){
-  dutyStartedAt=session.started_at?new Date(session.started_at).getTime():Date.now();
-  setDutyUI(true);
-  startDutyTimer();
- }else{
-  setDutyUI(false);
- }
+ if(!promotions.length)tbody.innerHTML='<tr><td colspan="3">Henüz terfi başvurun bulunmuyor.</td></tr>';
+ else tbody.innerHTML=promotions.map(p=>{
+  const state={pending:"Kurucu onayı bekliyor",approved:"Onaylandı",rejected:"Reddedildi"}[p.status]||p.status||"-";
+  const date=p.created_at?new Date(p.created_at).toLocaleDateString("tr-TR"):"-";
+  return `<tr><td>${escapeHTML(p.target_rank||p.targetRank||"-")}</td><td>${escapeHTML(state)}</td><td>${escapeHTML(date)}</td></tr>`;
+ }).join("");
 }
 
 async function loadAtc(){
  try{
   const data=await api("/api/atc/me");
   renderAtc(data);
-  showAtcMessage("ATC kariyer bilgilerin yüklendi.","success");
- }catch(error){
-  showAtcMessage("ATC bilgileri yüklenemedi: "+error.message,"error");
- }
+  showAtcMessage("ATC kariyer bilgilerin başarıyla yüklendi.","success");
+ }catch(error){showAtcMessage("ATC bilgileri yüklenemedi: "+error.message,"error");}
 }
 
 /* ATC GÖREV OTURUMU */
@@ -489,58 +430,45 @@ function setDutyUI(active){
  document.getElementById("atcEndButton").disabled=!active;
 }
 function formatDuration(ms){
- const seconds=Math.max(0,Math.floor(ms/1000));
- const h=String(Math.floor(seconds/3600)).padStart(2,"0");
- const m=String(Math.floor((seconds%3600)/60)).padStart(2,"0");
- const s=String(seconds%60).padStart(2,"0");
- return h+":"+m+":"+s;
+ const s=Math.max(0,Math.floor(ms/1000));
+ return [Math.floor(s/3600),Math.floor((s%3600)/60),s%60].map(x=>String(x).padStart(2,"0")).join(":");
 }
 function startDutyTimer(){
  clearInterval(dutyTimerInterval);
  if(!dutyStartedAt)return;
  const update=()=>document.getElementById("atcDutyTimer").textContent=formatDuration(Date.now()-dutyStartedAt);
- update();
- dutyTimerInterval=setInterval(update,1000);
+ update();dutyTimerInterval=setInterval(update,1000);
 }
 function stopDutyTimer(){
- clearInterval(dutyTimerInterval);
- clearInterval(heartbeatInterval);
- dutyTimerInterval=null;
- heartbeatInterval=null;
+ clearInterval(dutyTimerInterval);clearInterval(heartbeatInterval);
+ dutyTimerInterval=null;heartbeatInterval=null;
 }
 async function startAtcDuty(){
  try{
   await api("/api/atc/duty/start",{method:"POST"});
-  dutyStartedAt=Date.now();
-  setDutyUI(true);
-  startDutyTimer();
+  dutyStartedAt=Date.now();setDutyUI(true);startDutyTimer();
   heartbeatInterval=setInterval(async()=>{
    try{await api("/api/atc/duty/heartbeat",{method:"POST"});}
-   catch(error){console.error("ATC heartbeat:",error.message);}
+   catch(e){console.error("ATC heartbeat:",e.message);}
   },30000);
   showAtcMessage("ATC görev oturumu başlatıldı.","success");
- }catch(error){
-  showAtcMessage(error.message,"error");
- }
+ }catch(error){showAtcMessage(error.message,"error");}
 }
 async function endAtcDuty(){
  if(!confirm("ATC görevini bitirmek istiyor musun?"))return;
  try{
   await api("/api/atc/duty/end",{method:"POST"});
-  stopDutyTimer();
-  dutyStartedAt=null;
+  stopDutyTimer();dutyStartedAt=null;
   document.getElementById("atcDutyTimer").textContent="00:00:00";
-  setDutyUI(false);
-  await loadAtc();
+  setDutyUI(false);await loadAtc();
   showAtcMessage("ATC görev oturumun tamamlandı.","success");
- }catch(error){
-  showAtcMessage(error.message,"error");
- }
+ }catch(error){showAtcMessage(error.message,"error");}
 }
 
 /* ATC SINAVLARI */
 async function loadAtcExam(){
  const target=document.getElementById("examRank").value;
+ if(!target)return;
  const area=document.getElementById("examArea");
  area.innerHTML='<p class="muted">Sınav yükleniyor...</p>';
  try{
@@ -548,58 +476,47 @@ async function loadAtcExam(){
   currentExam=data.exam||data;
   const questions=currentExam.questions||data.questions||[];
   if(!questions.length)throw new Error("Sunucudan sınav soruları alınamadı.");
+  currentExam.questions=questions;
   currentExam.targetRank=target;
-  area.innerHTML=`
-   <div class="notice">Sınav: ${escapeHTML(target)} · Geçme notu: 70/100</div>
+  area.innerHTML=`<div class="notice">Sınav: ${escapeHTML(target)} · Geçme notu: 70/100</div>
    <form id="atcExamForm">
-    ${questions.map((q,i)=>{
-     const choices=q.options||q.choices||[];
-     return `<div class="exam-question">
-      <strong>${i+1}. ${escapeHTML(q.question||q.text||"Soru")}</strong>
-      ${choices.map((choice,j)=>{
-       const value=typeof choice==="object"?(choice.id??choice.value??j):j;
-       const label=typeof choice==="object"?(choice.text??choice.label??choice.value):choice;
-       return `<label><input type="radio" name="question-${i}" value="${escapeHTML(value)}" required>${escapeHTML(label)}</label>`;
-      }).join("")}
-     </div>`;
-    }).join("")}
-    <button type="submit">Sınavı Tamamla</button>
-   </form>`;
+   ${questions.map((q,i)=>{
+    const choices=q.options||q.choices||[];
+    return `<div class="exam-question"><strong>${i+1}. ${escapeHTML(q.question||q.text||"Soru")}</strong>
+    ${choices.map((choice,j)=>{
+     const value=typeof choice==="object"?(choice.id??choice.value??j):j;
+     const label=typeof choice==="object"?(choice.text??choice.label??choice.value):choice;
+     return `<label><input type="radio" name="question-${i}" value="${escapeHTML(value)}" required>${escapeHTML(label)}</label>`;
+    }).join("")}</div>`;
+   }).join("")}
+   <button type="submit">Sınavı Tamamla</button></form>`;
   document.getElementById("atcExamForm").addEventListener("submit",submitAtcExam);
- }catch(error){
-  area.innerHTML=`<div class="error">${escapeHTML(error.message)}</div>`;
- }
+ }catch(error){area.innerHTML=`<div class="error">${escapeHTML(error.message)}</div>`;}
 }
 async function submitAtcExam(event){
  event.preventDefault();
  if(!currentExam)return;
  const questions=currentExam.questions||[];
- const answers=questions.map((q,i)=>{
-  const selected=document.querySelector('input[name="question-'+i+'"]:checked');
-  return selected?selected.value:null;
- });
- if(answers.some(x=>x===null)){
-  showAtcMessage("Lütfen bütün soruları cevapla.","error");
-  return;
+ const answers={};
+ for(let i=0;i<questions.length;i++){
+  const selected=document.querySelector(`input[name="question-${i}"]:checked`);
+  if(!selected){showAtcMessage("Lütfen bütün soruları cevapla.","error");return;}
+  const key=questions[i].id??questions[i].question_id??String(i);
+  answers[key]=selected.value;
  }
  try{
   const target=currentExam.targetRank;
   const result=await api("/api/atc/exam/"+encodeURIComponent(target)+"/submit",{
-   method:"POST",
-   body:JSON.stringify({answers})
+   method:"POST",body:JSON.stringify({answers})
   });
   const score=Number(result.score)||0;
-  document.getElementById("examArea").innerHTML=`
-   <div class="${result.passed?"success":"error"}">
-    <h3>${result.passed?"Sınavı Geçtin!":"Sınav Başarısız"}</h3>
-    <p>Sonucun: <strong>${score}/100</strong></p>
-    <p>${result.passed?"Terfi başvurun kurucu onayına gönderildi.":"En az 70 puan almalısın. Daha sonra tekrar deneyebilirsin."}</p>
+  document.getElementById("examArea").innerHTML=`<div class="${result.passed?"success":"error"}">
+   <h3>${result.passed?"Sınavı Geçtin!":"Sınav Başarısız"}</h3>
+   <p>Sonucun: <strong>${score}/100</strong></p>
+   <p>${result.passed?"Terfi başvurun kurucu onayına gönderildi.":"En az 70 puan almalısın. Daha sonra tekrar deneyebilirsin."}</p>
    </div>`;
-  currentExam=null;
-  await loadAtc();
- }catch(error){
-  showAtcMessage(error.message,"error");
- }
+  currentExam=null;await loadAtc();
+ }catch(error){showAtcMessage(error.message,"error");}
 }
 
 /* KURUCU YÖNETİMİ */
@@ -609,37 +526,25 @@ async function loadFounderPanel(){
  try{
   const data=await api("/api/atc/admin/promotions");
   const items=Array.isArray(data.promotions)?data.promotions:[];
-  const container=document.getElementById("pendingPromotions");
   const pending=items.filter(x=>x.status==="pending");
-  if(!pending.length){
-   container.innerHTML='<p class="muted">Bekleyen terfi başvurusu bulunmuyor.</p>';
-  }else{
-   container.innerHTML=pending.map(p=>`
-    <div class="plan">
-     <strong>${escapeHTML(p.username||p.pilot_id||"Pilot")}</strong>
-     <p class="muted">Pilot ID: ${escapeHTML(p.pilot_id||"-")} · Hedef: ${escapeHTML(p.target_rank||"-")}</p>
-     <div class="plan-actions">
-      <button onclick="decidePromotion('${escapeHTML(p.id)}','approve')">Terfiyi Onayla</button>
-      <button class="danger" onclick="decidePromotion('${escapeHTML(p.id)}','reject')">Reddet</button>
-     </div>
-    </div>`).join("");
-  }
- }catch(error){
-  document.getElementById("pendingPromotions").textContent=error.message;
- }
+  const container=document.getElementById("pendingPromotions");
+  if(!pending.length)container.innerHTML='<p class="muted">Bekleyen terfi başvurusu bulunmuyor.</p>';
+  else container.innerHTML=pending.map(p=>`
+   <div class="plan"><strong>${escapeHTML(p.username||p.pilot_id||"Pilot")}</strong>
+   <p class="muted">Pilot ID: ${escapeHTML(p.pilot_id||"-")} · Hedef: ${escapeHTML(p.target_rank||"-")}</p>
+   <div class="plan-actions">
+   <button onclick="decidePromotion('${escapeHTML(p.id)}','approve')">Terfiyi Onayla</button>
+   <button class="danger" onclick="decidePromotion('${escapeHTML(p.id)}','reject')">Reddet</button>
+   </div></div>`).join("");
+ }catch(error){document.getElementById("pendingPromotions").textContent=error.message;}
 }
 async function decidePromotion(id,decision){
- const label=decision==="approve"?"onaylamak":"reddetmek";
- if(!confirm("Bu terfi başvurusunu "+label+" istiyor musun?"))return;
+ if(!confirm("Bu terfi başvurusunu "+(decision==="approve"?"onaylamak":"reddetmek")+" istiyor musun?"))return;
  try{
-  await api("/api/atc/admin/promotions/"+encodeURIComponent(id)+"/decision",{
-   method:"POST",
-   body:JSON.stringify({decision})
-  });
+  await api("/api/atc/admin/promotions/"+encodeURIComponent(id)+"/decision",{method:"POST",body:JSON.stringify({decision})});
   document.getElementById("founderMessage").textContent="Terfi kararı kaydedildi.";
   document.getElementById("founderMessage").className="success";
-  await loadFounderPanel();
-  await loadAtc();
+  await loadFounderPanel();await loadAtc();
  }catch(error){
   document.getElementById("founderMessage").textContent=error.message;
   document.getElementById("founderMessage").className="error";
@@ -648,24 +553,21 @@ async function decidePromotion(id,decision){
 document.getElementById("instructorNoteForm").addEventListener("submit",async event=>{
  event.preventDefault();
  try{
-  await api("/api/atc/instructor-note",{
-   method:"POST",
-   body:JSON.stringify({
-    pilotId:document.getElementById("notePilotId").value.trim(),
-    minutes:Number(document.getElementById("noteMinutes").value),
-    note:document.getElementById("noteText").value.trim()
-   })
-  });
+  await api("/api/atc/instructor-note",{method:"POST",body:JSON.stringify({
+   pilotId:document.getElementById("notePilotId").value.trim(),
+   minutes:Number(document.getElementById("noteMinutes").value),
+   note:document.getElementById("noteText").value.trim()
+  })});
   document.getElementById("founderMessage").textContent="Eğitmen notu kaydedildi.";
   document.getElementById("founderMessage").className="success";
-  event.target.reset();
+  event.target.reset();await loadAtc();
  }catch(error){
   document.getElementById("founderMessage").textContent=error.message;
   document.getElementById("founderMessage").className="error";
  }
 });
 
-/* PİLOT PROFİLİ */
+/* PROFİL */
 async function loadProfile(){
  try{
   const data=await api("/api/me");
@@ -683,158 +585,103 @@ async function loadProfile(){
   document.getElementById("flightCount").textContent=Number(stats.flights)||0;
   document.getElementById("flightHours").textContent=hours.toFixed(1);
   document.getElementById("totalXp").textContent=Number(stats.xp)||0;
-  renderRanks(hours);
-  renderFlights();
+  renderPilotRanks(hours);renderFlights();
   showMessage("Pilot profilin başarıyla yüklendi.","success");
   await loadFounderPanel();
- }catch(error){
-  showMessage(error.message,"error");
- }
+ }catch(error){showMessage(error.message,"error");}
 }
-
 function renderFlights(){
  const tbody=document.getElementById("flightHistory");
- if(!flightsData.length){
-  tbody.innerHTML='<tr><td colspan="6">Henüz onaylanmış uçuş kaydı bulunmuyor.</td></tr>';
-  return;
- }
- tbody.innerHTML=flightsData.map(flight=>`
-  <tr>
-   <td>${escapeHTML(flight.callsign||"-")}</td>
-   <td>${escapeHTML(flight.departure||"-")} → ${escapeHTML(flight.arrival||"-")}</td>
-   <td>${escapeHTML(flight.aircraft||"-")}</td>
-   <td>${escapeHTML(flight.duration||0)} dk</td>
-   <td>${escapeHTML(flight.xp||0)}</td>
-   <td><button class="danger" onclick="deleteFlight('${escapeHTML(flight.id)}')">Sil</button></td>
-  </tr>`).join("");
+ if(!flightsData.length){tbody.innerHTML='<tr><td colspan="6">Henüz onaylanmış uçuş kaydı bulunmuyor.</td></tr>';return;}
+ tbody.innerHTML=flightsData.map(f=>`<tr>
+ <td>${escapeHTML(f.callsign||"-")}</td>
+ <td>${escapeHTML(f.departure||"-")} → ${escapeHTML(f.arrival||"-")}</td>
+ <td>${escapeHTML(f.aircraft||"-")}</td>
+ <td>${escapeHTML(f.duration||0)} dk</td>
+ <td>${escapeHTML(f.xp||0)}</td>
+ <td><button class="danger" onclick="deleteFlight('${escapeHTML(f.id)}')">Sil</button></td>
+ </tr>`).join("");
 }
 
 /* UÇUŞ PLANLARI */
 const planStatuses={planned:"Planlandı",active:"Uçuş Devam Ediyor",pending_review:"Onay Bekliyor",cancelled:"İptal Edildi"};
 async function loadPlans(){
- try{
-  const data=await api("/api/flight-plans");
-  plansData=Array.isArray(data.plans)?data.plans:[];
-  renderPlans();
- }catch(error){
-  document.getElementById("planList").textContent=error.message;
- }
+ try{const data=await api("/api/flight-plans");plansData=Array.isArray(data.plans)?data.plans:[];renderPlans();}
+ catch(error){document.getElementById("planList").textContent=error.message;}
 }
 function renderPlans(){
  const container=document.getElementById("planList");
- if(!plansData.length){
-  container.innerHTML='<p class="muted">Henüz uçuş planın bulunmuyor.</p>';
-  return;
- }
+ if(!plansData.length){container.innerHTML='<p class="muted">Henüz uçuş planın bulunmuyor.</p>';return;}
  container.innerHTML=plansData.map(plan=>{
   const status=planStatuses[plan.status]||plan.status||"Bilinmiyor";
   const id=escapeHTML(plan.id);
   const altitude=Number(plan.planned_altitude??plan.plannedAltitude)||0;
   let actions="";
-  if(plan.status==="planned"){
-   actions=`<div class="plan-actions"><button onclick="startPlan('${id}')">Uçuşu Başlat</button><button class="danger" onclick="cancelPlan('${id}')">Planı İptal Et</button></div>`;
-  }
-  if(plan.status==="active"){
-   actions=`<div class="plan-actions"><input type="number" id="duration-${id}" min="1" max="1440" placeholder="Süre (dakika)"><button onclick="completePlan('${id}')">Uçuşu Tamamla</button></div>`;
-  }
-  return `<div class="plan">
-   <div class="planhead"><strong>${escapeHTML(plan.callsign||"-")} | ${escapeHTML(plan.aircraft||"-")}</strong><span class="status">${escapeHTML(status)}</span></div>
-   <p class="muted">${escapeHTML(plan.departure||"-")} → ${escapeHTML(plan.arrival||"-")}</p>
-   <p class="small">Uçuş seviyesi: ${escapeHTML(altitude)} ft</p>
-   <p class="small">Rota: ${escapeHTML(plan.route||"-")}</p>${actions}
-  </div>`;
+  if(plan.status==="planned")actions=`<div class="plan-actions"><button onclick="startPlan('${id}')">Uçuşu Başlat</button><button class="danger" onclick="cancelPlan('${id}')">Planı İptal Et</button></div>`;
+  if(plan.status==="active")actions=`<div class="plan-actions"><input type="number" id="duration-${id}" min="1" max="1440" placeholder="Süre (dakika)"><button onclick="completePlan('${id}')">Uçuşu Tamamla</button></div>`;
+  return `<div class="plan"><div class="planhead"><strong>${escapeHTML(plan.callsign||"-")} | ${escapeHTML(plan.aircraft||"-")}</strong><span class="status">${escapeHTML(status)}</span></div>
+  <p class="muted">${escapeHTML(plan.departure||"-")} → ${escapeHTML(plan.arrival||"-")}</p>
+  <p class="small">Uçuş seviyesi: ${escapeHTML(altitude)} ft</p><p class="small">Rota: ${escapeHTML(plan.route||"-")}</p>${actions}</div>`;
  }).join("");
 }
 
 document.getElementById("profileForm").addEventListener("submit",async event=>{
  event.preventDefault();
  try{
-  await api("/api/me",{
-   method:"PUT",
-   body:JSON.stringify({
-    fullName:document.getElementById("fullName").value,
-    callsign:document.getElementById("callsign").value
-   })
-  });
-  showMessage("Profil bilgilerin kaydedildi.","success");
-  await loadProfile();
+  await api("/api/me",{method:"PUT",body:JSON.stringify({
+   fullName:document.getElementById("fullName").value,
+   callsign:document.getElementById("callsign").value
+  })});
+  showMessage("Profil bilgilerin kaydedildi.","success");await loadProfile();
  }catch(error){showMessage(error.message,"error");}
 });
-
 document.getElementById("planForm").addEventListener("submit",async event=>{
  event.preventDefault();
  const departure=document.getElementById("planDeparture").value.trim().toUpperCase();
  const arrival=document.getElementById("planArrival").value.trim().toUpperCase();
- if(!/^[A-Z]{4}$/.test(departure)||!/^[A-Z]{4}$/.test(arrival)){
-  showMessage("Kalkış ve varış ICAO kodları 4 harf olmalıdır.","error");
-  return;
- }
+ if(!/^[A-Z]{4}$/.test(departure)||!/^[A-Z]{4}$/.test(arrival)){showMessage("Kalkış ve varış ICAO kodları 4 harf olmalıdır.","error");return;}
  try{
-  await api("/api/flight-plans",{
-   method:"POST",
-   body:JSON.stringify({
-    callsign:document.getElementById("planCallsign").value.trim().toUpperCase(),
-    aircraft:document.getElementById("planAircraft").value.trim(),
-    departure,arrival,
-    route:document.getElementById("planRoute").value.trim(),
-    plannedAltitude:Number(document.getElementById("planAltitude").value)
-   })
-  });
+  await api("/api/flight-plans",{method:"POST",body:JSON.stringify({
+   callsign:document.getElementById("planCallsign").value.trim().toUpperCase(),
+   aircraft:document.getElementById("planAircraft").value.trim(),departure,arrival,
+   route:document.getElementById("planRoute").value.trim(),
+   plannedAltitude:Number(document.getElementById("planAltitude").value)
+  })});
   document.getElementById("planForm").reset();
   document.getElementById("planAltitude").value=35000;
   document.getElementById("planCallsign").value=pilotData?.callsign||"";
-  showMessage("Uçuş planın başarıyla oluşturuldu.","success");
-  await loadPlans();
+  showMessage("Uçuş planın başarıyla oluşturuldu.","success");await loadPlans();
  }catch(error){showMessage(error.message,"error");}
 });
-
 async function startPlan(id){
  if(!confirm("Bu uçuşu başlatmak istiyor musun?"))return;
- try{
-  await api("/api/flight-plans/"+encodeURIComponent(id)+"/start",{method:"POST"});
-  showMessage("Uçuş başlatıldı.","success");
-  await loadPlans();
- }catch(error){showMessage(error.message,"error");}
+ try{await api("/api/flight-plans/"+encodeURIComponent(id)+"/start",{method:"POST"});showMessage("Uçuş başlatıldı.","success");await loadPlans();}
+ catch(error){showMessage(error.message,"error");}
 }
 async function cancelPlan(id){
  if(!confirm("Bu uçuş planını iptal etmek istiyor musun?"))return;
- try{
-  await api("/api/flight-plans/"+encodeURIComponent(id)+"/cancel",{method:"POST"});
-  showMessage("Uçuş planı iptal edildi.","success");
-  await loadPlans();
- }catch(error){showMessage(error.message,"error");}
+ try{await api("/api/flight-plans/"+encodeURIComponent(id)+"/cancel",{method:"POST"});showMessage("Uçuş planı iptal edildi.","success");await loadPlans();}
+ catch(error){showMessage(error.message,"error");}
 }
 async function completePlan(id){
  const duration=Number(document.getElementById("duration-"+id)?.value);
- if(!Number.isInteger(duration)||duration<1||duration>1440){
-  showMessage("Uçuş süresini 1 ile 1440 dakika arasında gir.","error");
-  return;
- }
+ if(!Number.isInteger(duration)||duration<1||duration>1440){showMessage("Uçuş süresini 1 ile 1440 dakika arasında gir.","error");return;}
  if(!confirm("Uçuşu tamamlayıp incelemeye göndermek istiyor musun?"))return;
  try{
-  await api("/api/flight-plans/"+encodeURIComponent(id)+"/complete",{
-   method:"POST",body:JSON.stringify({duration})
-  });
-  showMessage("Uçuşun incelemeye gönderildi. Onaylanana kadar XP ve uçuş saati kazanılmaz.","success");
-  await loadPlans();
+  await api("/api/flight-plans/"+encodeURIComponent(id)+"/complete",{method:"POST",body:JSON.stringify({duration})});
+  showMessage("Uçuşun incelemeye gönderildi. Onaylanana kadar XP ve uçuş saati kazanılmaz.","success");await loadPlans();
  }catch(error){showMessage(error.message,"error");}
 }
 async function deleteFlight(id){
  if(!confirm("Bu uçuşu silmek istediğine emin misin?"))return;
- try{
-  await api("/api/flights/"+encodeURIComponent(id),{method:"DELETE"});
-  showMessage("Uçuş silindi.","success");
-  await loadProfile();
- }catch(error){showMessage(error.message,"error");}
+ try{await api("/api/flights/"+encodeURIComponent(id),{method:"DELETE"});showMessage("Uçuş silindi.","success");await loadProfile();}
+ catch(error){showMessage(error.message,"error");}
 }
 
 async function logout(){
- try{
-  await fetch("/api/presence/offline",{
-   method:"POST",
-   headers:{"Authorization":"Bearer "+token}
-  });
- }catch(error){console.error(error);}
+ stopDutyTimer();
+ try{await fetch("/api/presence/offline",{method:"POST",headers:{"Authorization":"Bearer "+token}});}
+ catch(error){console.error(error);}
  localStorage.removeItem("vatsky_token");
  localStorage.removeItem("vatsky_user");
  window.location.href="/";
@@ -846,7 +693,6 @@ async function initialize(){
 }
 initialize();
 </script>
-
 <script src="/presence.js"></script>
 </body>
 </html>

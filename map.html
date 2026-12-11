@@ -4,348 +4,914 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VATSky | Global Radar</title>
+<title>VATSky Radar | Controller Network</title>
+<meta name="description" content="VATSky sanal havacılık ağı kontrolör radarı.">
+<meta name="theme-color" content="#071321">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#081321;color:#e8f2ff;font-family:Arial,sans-serif}
-header{height:66px;background:#0b1c30;border-bottom:1px solid #193650;padding:0 25px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:23px;font-weight:bold;letter-spacing:2px;color:#4acaff}
-.logo span{font-size:10px;color:#829bb4;display:block;letter-spacing:3px;margin-top:3px}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:#b9cce0;text-decoration:none;font-size:13px}
-nav a:hover{color:#48c9ff}
-.network{font-size:11px;color:#55e3a0;letter-spacing:1px}
-.network:before{content:"";display:inline-block;width:8px;height:8px;background:#35db91;border-radius:50%;margin-right:7px}
-main{padding:22px;max-width:1800px;margin:auto}
-.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:17px}
-.heading h1{font-size:23px;margin:0}
-.heading p{font-size:12px;color:#829bb4;margin:7px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:15px}
-.stat{background:#10243a;border:1px solid #1b3b56;border-radius:8px;padding:15px}
-.stat-label{font-size:11px;color:#8da9c2;text-transform:uppercase;letter-spacing:1px}
-.stat-number{font-size:26px;font-weight:bold;margin-top:7px;color:#50caff}
-.stat:nth-child(2) .stat-number{color:#f5b94f}
-.stat:nth-child(3) .stat-number{color:#52d9a1}
-.stat:nth-child(4) .stat-number{color:#a9a2ff}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
-.panel{background:#0d2034;border:1px solid #1b3b56;border-radius:9px;padding:14px}
-.panel-title{font-size:13px;font-weight:bold;letter-spacing:1px;margin:0 0 12px;color:#d8eaff}
-.map-tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.map-tools input{flex:1;min-width:160px;background:#081727;border:1px solid #28455e;color:white;border-radius:5px;padding:11px}
-.map-tools button{background:#087eaf;color:white;border:0;border-radius:5px;padding:10px 15px;cursor:pointer;font-weight:bold}
-.map-tools button:hover{background:#0b9bd3}
-#airportStatus{font-size:11px;color:#8ca7c0;margin-bottom:9px}
-#map{height:650px;width:100%;border-radius:6px;background:#10243a}
-.side-panel{margin-bottom:14px}
-.person{padding:11px 0;border-bottom:1px solid #1b344c;font-size:12px;color:#d9e8f6}
-.person small{display:block;color:#829bb4;margin-top:5px}
-.empty{color:#829bb4;font-size:12px;padding:10px 0}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#38d99b;margin-right:7px}
-.info{font-size:12px;color:#9cb2c9;line-height:1.8}
-#selectedAirport{color:#e6f4ff}
-.notice{margin-top:12px;padding:12px;background:#102b42;border-left:3px solid #37bce9;color:#9fc6e1;font-size:11px;line-height:1.6}
-footer{text-align:center;padding:22px;color:#607c97;font-size:11px}
-.airport-marker{width:10px;height:10px;border:2px solid #70d8ff;background:#123d5a;border-radius:50%;box-shadow:0 0 8px #36bfff}
-.airport-marker.large{width:14px;height:14px;background:#168fc6;border-color:#b8edff}
-.airport-marker.medium{background:#155d85}
-.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102b42;color:#e8f2ff}
-.leaflet-popup-content{font-size:12px}
-.leaflet-container a.leaflet-popup-close-button{color:white}
-.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(30,151,211,.3)}
-.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#126e9d;color:white}
-@media(max-width:950px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}#map{height:520px}}
-@media(max-width:550px){header{height:auto;padding:15px;align-items:flex-start;flex-direction:column}main{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}#map{height:430px}.heading h1{font-size:19px}}
+:root {
+  --bg:#071321;
+  --panel:#0d1d2e;
+  --panel2:#10263b;
+  --border:#1d3b55;
+  --blue:#37bdf2;
+  --green:#42dda1;
+  --orange:#f2b95c;
+  --red:#f47777;
+  --text:#eaf4ff;
+  --muted:#8da5bc;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input { font:inherit; }
+
+button { cursor:pointer; }
+
+header {
+  height:68px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#0a1929;
+  border-bottom:1px solid var(--border);
+  position:relative;
+  z-index:1000;
+}
+
+.logo {
+  color:var(--blue);
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo small {
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+nav a {
+  color:#b6c8d9;
+  text-decoration:none;
+  font-size:12px;
+}
+
+nav a:hover { color:var(--blue); }
+
+.header-status {
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.header-status:before {
+  content:"";
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  margin-right:8px;
+  box-shadow:0 0 9px var(--green);
+}
+
+main {
+  max-width:1900px;
+  padding:22px;
+  margin:auto;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:18px;
+}
+
+.eyebrow {
+  color:var(--blue);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-bottom:8px;
+}
+
+h1 {
+  font-size:25px;
+  margin:0;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+.actions {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:10px 14px;
+  background:#123b57;
+  color:#e8f7ff;
+  border:1px solid #286287;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.btn:hover { background:#185477; }
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+
+.stat {
+  padding:16px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.stat-number {
+  font-size:27px;
+  font-weight:bold;
+  margin-top:8px;
+  color:var(--blue);
+}
+
+.stat:nth-child(2) .stat-number { color:var(--green); }
+.stat:nth-child(3) .stat-number { color:var(--orange); }
+.stat:nth-child(4) .stat-number { color:#b7a5ff; }
+
+.workspace {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 315px;
+  gap:14px;
+  align-items:start;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:14px;
+  min-width:0;
+}
+
+.panel-title {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:0 0 13px;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+.panel-title span {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:normal;
+  letter-spacing:0;
+}
+
+.map-toolbar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.map-toolbar input {
+  flex:1;
+  min-width:160px;
+  padding:11px;
+  background:#071321;
+  color:white;
+  border:1px solid #29465f;
+  border-radius:5px;
+  outline:none;
+}
+
+.map-toolbar input:focus { border-color:var(--blue); }
+
+#map {
+  height:620px;
+  width:100%;
+  border-radius:6px;
+  background:#10263b;
+  z-index:1;
+}
+
+.map-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:17px;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.legend-dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  margin-right:6px;
+}
+
+.blue { background:var(--blue); }
+.green { background:var(--green); }
+.orange { background:var(--orange); }
+
+.side-panel { margin-bottom:13px; }
+
+.user-list {
+  min-height:45px;
+}
+
+.user-item {
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  padding:11px 2px;
+  border-bottom:1px solid #1b344a;
+  font-size:12px;
+}
+
+.user-item:last-child { border-bottom:0; }
+
+.user-name { font-weight:bold; }
+
+.user-detail {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.user-status {
+  color:var(--green);
+  font-size:9px;
+  white-space:nowrap;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  padding:8px 0;
+}
+
+.system-line {
+  padding:10px 0;
+  border-bottom:1px solid #1b344a;
+  font-size:11px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.system-line:last-child { border-bottom:0; }
+
+.system-value { color:var(--green); }
+
+.airport-info {
+  color:#b8cce0;
+  font-size:11px;
+  line-height:1.9;
+  white-space:pre-line;
+}
+
+.notice {
+  margin-top:13px;
+  padding:13px;
+  border-left:3px solid var(--blue);
+  background:#102a40;
+  color:#a9c5dc;
+  font-size:10px;
+  line-height:1.8;
+}
+
+.aircraft-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px;
+}
+
+.aircraft-table th {
+  text-align:left;
+  color:var(--muted);
+  padding:11px 8px;
+  border-bottom:1px solid var(--border);
+  font-size:9px;
+  letter-spacing:.5px;
+}
+
+.aircraft-table td {
+  padding:12px 8px;
+  border-bottom:1px solid #1b344a;
+}
+
+.table-empty {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 10px !important;
+  line-height:1.8;
+}
+
+footer {
+  padding:24px;
+  color:#68829a;
+  font-size:10px;
+  text-align:center;
+  border-top:1px solid var(--border);
+  margin-top:22px;
+}
+
+.airport-marker {
+  width:9px;
+  height:9px;
+  background:#39bff2;
+  border:2px solid #d5f4ff;
+  border-radius:50%;
+  box-shadow:0 0 8px #39bff2;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background:#102b42;
+  color:white;
+}
+
+.leaflet-popup-content { font-size:11px; }
+
+@media(max-width:1050px) {
+  .workspace { grid-template-columns:1fr; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+  header {
+    height:auto;
+    padding:15px;
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  nav { gap:13px; flex-wrap:wrap; }
+  nav a { font-size:10px; }
+  main { padding:12px; }
+  h1 { font-size:20px; }
+  #map { height:430px; }
+  .stats { gap:7px; }
+  .stat { padding:12px; }
+  .stat-number { font-size:22px; }
+  .aircraft-table { font-size:9px; }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-    <div class="logo">VATSKY<span>VIRTUAL AVIATION NETWORK</span></div>
-    <nav>
-        <a href="/">ANA SAYFA</a>
-        <a href="/profile">PİLOT PROFİLİ</a>
-        <a href="/map">GLOBAL RADAR</a>
-    </nav>
-    <div class="network">NETWORK SYSTEM</div>
+  <a href="/" style="text-decoration:none">
+    <div class="logo">
+      VATSKY
+      <small>CONTROLLER RADAR</small>
+    </div>
+  </a>
+
+  <nav>
+    <a href="/">ANA SAYFA</a>
+    <a href="/profile">PİLOT PROFİLİ</a>
+    <a href="/map">VATSKY RADAR</a>
+  </nav>
+
+  <div class="header-status" id="headerStatus">BAĞLANIYOR</div>
 </header>
 
 <main>
-    <div class="heading">
-        <div>
-            <h1>GLOBAL NETWORK RADAR</h1>
-            <p>VATSky çevrimiçi havacılık ağı ve dünya havalimanları</p>
-        </div>
+
+  <div class="topbar">
+    <div>
+      <div class="eyebrow">VATSKY NETWORK OPERATIONS</div>
+      <h1>VATSky Radar</h1>
+      <div class="subtitle">
+        Sanal havacılık ağı · Kontrolör çalışma ekranı
+      </div>
     </div>
 
-    <div class="stats">
-        <div class="stat">
-            <div class="stat-label">ONLINE PILOTS</div>
-            <div class="stat-number" id="pilotCount">0</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">ACTIVE FLIGHTS</div>
-            <div class="stat-number" id="flightCount">0</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">ACTIVE ATC</div>
-            <div class="stat-number" id="atcCount">0</div>
-        </div>
-        <div class="stat">
-            <div class="stat-label">ACTIVE SUP</div>
-            <div class="stat-number" id="supCount">0</div>
-        </div>
+    <div class="actions">
+      <button class="btn" id="refreshButton">↻ YENİLE</button>
+      <button class="btn" id="worldButton">DÜNYA GÖRÜNÜMÜ</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">ONLINE MEMBERS</div>
+      <div class="stat-number" id="pilotCount">0</div>
     </div>
 
-    <div class="layout">
-        <section class="panel">
-            <h2 class="panel-title">◈ LIVE NETWORK MAP</h2>
-
-            <div class="map-tools">
-                <input id="airportSearch" placeholder="ICAO / IATA / Havalimanı adı">
-                <button id="searchButton">SEARCH</button>
-            </div>
-
-            <div id="airportStatus">Havalimanı verileri bekleniyor...</div>
-            <div id="map"></div>
-
-            <div class="notice">
-                RADAR STATUS: Harita ve havalimanı verileri aktiftir.
-                Gerçek uçak trafiği için MSFS bağlantı uygulaması gereklidir.
-                Şu anda sahte uçak konumu gösterilmemektedir.
-            </div>
-        </section>
-
-        <aside>
-            <section class="panel side-panel">
-                <h2 class="panel-title">◈ ACTIVE ATC</h2>
-                <div id="atcList" class="empty">Kontrolör verileri yükleniyor...</div>
-            </section>
-
-            <section class="panel side-panel">
-                <h2 class="panel-title">◈ ACTIVE SUPERVISORS</h2>
-                <div id="supList" class="empty">Süpervizör verileri yükleniyor...</div>
-            </section>
-
-            <section class="panel side-panel">
-                <h2 class="panel-title">◈ AIRPORT INFORMATION</h2>
-                <div id="selectedAirport" class="info">
-                    Haritadan bir havalimanı seç.
-                </div>
-            </section>
-
-            <section class="panel side-panel">
-                <h2 class="panel-title">◈ SYSTEM STATUS</h2>
-                <div class="person"><span class="dot"></span>Map System Ready</div>
-                <div class="person" id="connectionStatus">Server connecting...</div>
-            </section>
-        </aside>
+    <div class="stat">
+      <div class="stat-label">LIVE AIRCRAFT</div>
+      <div class="stat-number" id="flightCount">0</div>
     </div>
+
+    <div class="stat">
+      <div class="stat-label">ACTIVE ATC</div>
+      <div class="stat-number" id="atcCount">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">SUPERVISORS</div>
+      <div class="stat-number" id="supCount">0</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+
+    <div>
+
+      <section class="panel">
+        <h2 class="panel-title">
+          ◈ NETWORK RADAR
+          <span id="mapStatus">HARİTA HAZIRLANIYOR</span>
+        </h2>
+
+        <div class="map-toolbar">
+          <input id="airportSearch" placeholder="ICAO / IATA / Havalimanı ara...">
+          <button class="btn" id="searchButton">ARA</button>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-legend">
+          <span><i class="legend-dot blue"></i>Havalimanları</span>
+          <span><i class="legend-dot green"></i>Online ağ durumu</span>
+          <span><i class="legend-dot orange"></i>Uçuş verisi bekleniyor</span>
+        </div>
+
+        <div class="notice">
+          RADAR BİLGİSİ: Harita üzerinde havalimanları gösterilir.
+          Gerçek uçak simgeleri, MSFS 2024 bağlantısı ve VATSky
+          uçuş veri servisi tamamlandıktan sonra gösterilecektir.
+          Haritadaki havalimanları çevrimiçi VATSky trafiği anlamına gelmez.
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:14px">
+        <h2 class="panel-title">
+          ◈ LIVE FLIGHT TRAFFIC
+          <span id="trafficStatus">TELEMETRİ BEKLENİYOR</span>
+        </h2>
+
+        <div style="overflow-x:auto">
+          <table class="aircraft-table">
+            <thead>
+              <tr>
+                <th>CALLSIGN</th>
+                <th>AIRCRAFT</th>
+                <th>DEPARTURE</th>
+                <th>ARRIVAL</th>
+                <th>ALTITUDE</th>
+                <th>SPEED</th>
+              </tr>
+            </thead>
+
+            <tbody id="flightTable">
+              <tr>
+                <td colspan="6" class="table-empty">
+                  Henüz canlı uçak telemetrisi bulunmuyor.<br>
+                  MSFS 2024 bağlantısı tamamlandığında uçuşlar burada görünecek.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+    <aside>
+
+      <section class="panel side-panel">
+        <h2 class="panel-title">◈ ACTIVE ATC</h2>
+        <div id="atcList" class="user-list">
+          <div class="empty">Kontrolörler yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <h2 class="panel-title">◈ SUPERVISORS</h2>
+        <div id="supList" class="user-list">
+          <div class="empty">Süpervizörler yükleniyor...</div>
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <h2 class="panel-title">◈ AIRPORT DETAILS</h2>
+        <div id="selectedAirport" class="airport-info">
+          Haritadan bir havalimanı seç.
+        </div>
+      </section>
+
+      <section class="panel side-panel">
+        <h2 class="panel-title">◈ SYSTEM STATUS</h2>
+
+        <div class="system-line">
+          <span>API Server</span>
+          <span class="system-value" id="apiStatus">Kontrol ediliyor</span>
+        </div>
+
+        <div class="system-line">
+          <span>Database</span>
+          <span class="system-value" id="databaseStatus">Kontrol ediliyor</span>
+        </div>
+
+        <div class="system-line">
+          <span>Network Presence</span>
+          <span class="system-value" id="presenceStatus">Kontrol ediliyor</span>
+        </div>
+
+        <div class="system-line">
+          <span>MSFS Telemetry</span>
+          <span style="color:var(--orange)">Bekleniyor</span>
+        </div>
+
+        <div class="system-line">
+          <span>Last Update</span>
+          <span id="lastUpdate">-</span>
+        </div>
+      </section>
+
+    </aside>
+  </div>
 </main>
 
-<footer>VATSKY NETWORK · INDEPENDENT VIRTUAL AVIATION NETWORK · SIMULATION ONLY</footer>
+<footer>
+  VATSKY RADAR · INDEPENDENT VIRTUAL AVIATION NETWORK · SIMULATION ONLY
+</footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 
 <script>
-const map=L.map("map").setView([39,35],5);
+"use strict";
 
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-    attribution:"&copy; OpenStreetMap contributors",
-    maxZoom:19
+/* HARİTA */
+
+const map = L.map("map").setView([39, 35], 5);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+  maxZoom: 18
 }).addTo(map);
 
-const cluster=L.markerClusterGroup({
-    chunkedLoading:true,
-    maxClusterRadius:45,
-    showCoverageOnHover:false
-});
-map.addLayer(cluster);
+const airportLayer = L.layerGroup().addTo(map);
 
-let airportMarkers=[];
+let airports = [];
+let lastPresenceData = null;
 
-function airportIcon(type){
-    const size=type==="large_airport"?"large":
-               type==="medium_airport"?"medium":"small";
-
-    return L.divIcon({
-        className:"",
-        html:`<div class="airport-marker ${size}"></div>`,
-        iconSize:[16,16],
-        iconAnchor:[8,8]
-    });
+function makeAirportIcon() {
+  return L.divIcon({
+    className: "",
+    html: '<div class="airport-marker"></div>',
+    iconSize: [12, 12],
+    iconAnchor: [6, 6]
+  });
 }
 
-function showAirport(a){
-    const box=document.getElementById("selectedAirport");
-    box.replaceChildren();
+function showAirport(airport) {
+  const box = document.getElementById("selectedAirport");
+  box.replaceChildren();
 
-    const title=document.createElement("strong");
-    title.textContent=a.name||"Unknown Airport";
+  const title = document.createElement("strong");
+  title.textContent = airport.name || "Unknown airport";
 
-    const info=document.createElement("div");
-    info.style.marginTop="8px";
-    info.textContent=
-        "ICAO: "+(a.icao_code||a.gps_code||a.ident||"-")+
-        "\nIATA: "+(a.iata_code||"-")+
-        "\nCountry: "+(a.iso_country||"-")+
-        "\nCity: "+(a.municipality||"-")+
-        "\nElevation: "+(a.elevation_ft||"-")+" ft";
+  const details = document.createElement("div");
+  details.style.marginTop = "8px";
+  details.textContent =
+    "ICAO: " + (airport.icao_code || airport.gps_code || airport.ident || "-") +
+    "\nIATA: " + (airport.iata_code || "-") +
+    "\nCountry: " + (airport.iso_country || "-") +
+    "\nCity: " + (airport.municipality || "-") +
+    "\nElevation: " + (airport.elevation_ft || "-") + " ft";
 
-    info.style.whiteSpace="pre-line";
-    box.append(title,info);
+  box.append(title, details);
 }
 
-async function loadAirports(){
-    const status=document.getElementById("airportStatus");
-    status.textContent="Loading global airport database...";
+async function loadAirports() {
+  const status = document.getElementById("mapStatus");
+  status.textContent = "HAVALİMANLARI YÜKLENİYOR";
 
-    Papa.parse("https://davidmegginson.github.io/ourairports-data/airports.csv",{
-        download:true,
-        header:true,
-        skipEmptyLines:true,
+  try {
+    const response = await fetch(
+      "https://davidmegginson.github.io/ourairports-data/airports.csv"
+    );
 
-        complete:function(results){
-            const rows=results.data||[];
+    if (!response.ok) throw new Error("Airport database unavailable");
 
-            const airports=rows.filter(a=>
-                ["large_airport","medium_airport","small_airport"].includes(a.type)&&
-                Number.isFinite(Number(a.latitude_deg))&&
-                Number.isFinite(Number(a.longitude_deg))&&a.name
-            );
+    const csv = await response.text();
 
-            airportMarkers=[];
-            cluster.clearLayers();
+    Papa.parse(csv, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function(result) {
+        const rows = result.data || [];
 
-            airports.forEach(a=>{
-                const code=a.icao_code||a.gps_code||a.ident||"";
+        airports = rows.filter(a =>
+          ["large_airport", "medium_airport", "small_airport"].includes(a.type) &&
+          Number.isFinite(Number(a.latitude_deg)) &&
+          Number.isFinite(Number(a.longitude_deg)) &&
+          a.name
+        );
 
-                const marker=L.marker(
-                    [Number(a.latitude_deg),Number(a.longitude_deg)],
-                    {icon:airportIcon(a.type),title:code+" "+a.name}
-                );
+        airportLayer.clearLayers();
 
-                const popup=document.createElement("div");
-                const name=document.createElement("strong");
-                name.textContent=a.name;
+        airports.forEach(airport => {
+          const code = airport.icao_code || airport.gps_code || airport.ident || "";
 
-                const detail=document.createElement("div");
-                detail.textContent="ICAO: "+code+" | IATA: "+(a.iata_code||"-");
+          const marker = L.marker(
+            [Number(airport.latitude_deg), Number(airport.longitude_deg)],
+            { icon: makeAirportIcon() }
+          );
 
-                popup.append(name,detail);
-                marker.bindPopup(popup);
-                marker.on("click",()=>showAirport(a));
+          const popup = document.createElement("div");
+          const name = document.createElement("strong");
+          name.textContent = airport.name;
 
-                airportMarkers.push({airport:a,marker:marker});
-            });
+          const detail = document.createElement("div");
+          detail.textContent = code + " · " + (airport.iso_country || "");
 
-            cluster.addLayers(airportMarkers.map(x=>x.marker));
+          popup.append(name, detail);
+          marker.bindPopup(popup);
+          marker.on("click", () => showAirport(airport));
 
-            status.textContent=
-                airports.length.toLocaleString("tr-TR")+
-                " airports loaded · OurAirports";
-        },
+          marker.addTo(airportLayer);
+          airport.marker = marker;
+        });
 
-        error:function(error){
-            console.error(error);
-            status.textContent="Airport database could not be loaded.";
-        }
-    });
-}
-
-function searchAirport(){
-    const q=document.getElementById("airportSearch").value.trim().toLowerCase();
-    if(!q)return;
-
-    const result=airportMarkers.find(item=>{
-        const a=item.airport;
-        return [a.name,a.icao_code,a.iata_code,a.gps_code,a.ident,a.municipality]
-            .some(v=>v&&v.toLowerCase()===q);
-    })||airportMarkers.find(item=>{
-        const a=item.airport;
-        return [a.name,a.icao_code,a.iata_code,a.gps_code,a.ident,a.municipality]
-            .some(v=>v&&v.toLowerCase().includes(q));
+        status.textContent =
+          airports.length.toLocaleString("tr-TR") + " HAVALİMANI YÜKLENDİ";
+      }
     });
 
-    if(!result){
-        alert("Airport not found.");
-        return;
-    }
+  } catch (error) {
+    console.error("Airport loading error:", error);
+    status.textContent = "HAVALİMANI VERİSİ YÜKLENEMEDİ";
+  }
+}
 
-    map.setView(result.marker.getLatLng(),11);
-    cluster.zoomToShowLayer(result.marker,()=>{
-        result.marker.openPopup();
-        showAirport(result.airport);
+/* HAVALİMANI ARAMA */
+
+function searchAirport() {
+  const query = document.getElementById("airportSearch")
+    .value.trim().toLowerCase();
+
+  if (!query) return;
+
+  const airport = airports.find(a => {
+    const values = [
+      a.name,
+      a.icao_code,
+      a.iata_code,
+      a.gps_code,
+      a.ident,
+      a.municipality
+    ];
+
+    return values.some(value =>
+      value && value.toLowerCase() === query
+    );
+  }) || airports.find(a => {
+    const values = [
+      a.name,
+      a.icao_code,
+      a.iata_code,
+      a.gps_code,
+      a.ident,
+      a.municipality
+    ];
+
+    return values.some(value =>
+      value && value.toLowerCase().includes(query)
+    );
+  });
+
+  if (!airport) {
+    alert("Havalimanı bulunamadı.");
+    return;
+  }
+
+  map.setView(
+    [Number(airport.latitude_deg), Number(airport.longitude_deg)],
+    10
+  );
+
+  airport.marker.openPopup();
+  showAirport(airport);
+}
+
+document.getElementById("searchButton")
+  .addEventListener("click", searchAirport);
+
+document.getElementById("airportSearch")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") searchAirport();
+  });
+
+document.getElementById("worldButton")
+  .addEventListener("click", () => {
+    map.setView([25, 10], 2);
+  });
+
+/* GÜVENLİ LİSTE GÖSTERİMİ */
+
+function renderUsers(elementId, users, emptyMessage) {
+  const element = document.getElementById(elementId);
+  element.replaceChildren();
+
+  if (!Array.isArray(users) || users.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = emptyMessage;
+    element.appendChild(empty);
+    return;
+  }
+
+  users.forEach(user => {
+    const item = document.createElement("div");
+    item.className = "user-item";
+
+    const left = document.createElement("div");
+
+    const name = document.createElement("span");
+    name.className = "user-name";
+    name.textContent = user.username || "Unknown user";
+
+    const detail = document.createElement("small");
+    detail.className = "user-detail";
+    detail.textContent = user.callsign || user.role || "VATSky member";
+
+    left.append(name, detail);
+
+    const status = document.createElement("span");
+    status.className = "user-status";
+    status.textContent = "● ONLINE";
+
+    item.append(left, status);
+    element.appendChild(item);
+  });
+}
+
+/* VATSKY PRESENCE API */
+
+async function loadPresence() {
+  try {
+    const response = await fetch("/api/presence", {
+      cache: "no-store"
     });
+
+    if (!response.ok) throw new Error("Presence API error");
+
+    const data = await response.json();
+    lastPresenceData = data;
+
+    document.getElementById("pilotCount").textContent =
+      Number(data.onlinePilots || 0);
+
+    document.getElementById("atcCount").textContent =
+      Number(data.atcCount || 0);
+
+    document.getElementById("supCount").textContent =
+      Number(data.supCount || 0);
+
+    document.getElementById("atcList");
+    renderUsers("atcList", data.atc, "Şu anda çevrimiçi ATC yok.");
+
+    renderUsers("supList", data.sup, "Şu anda çevrimiçi süpervizör yok.");
+
+    document.getElementById("presenceStatus").textContent = "ONLINE";
+    document.getElementById("headerStatus").textContent = "NETWORK ONLINE";
+
+    document.getElementById("lastUpdate").textContent =
+      new Date().toLocaleTimeString("tr-TR");
+
+  } catch (error) {
+    console.error("Presence error:", error);
+
+    document.getElementById("presenceStatus").textContent = "BAĞLANTI YOK";
+    document.getElementById("headerStatus").textContent = "NETWORK OFFLINE";
+  }
 }
 
-document.getElementById("searchButton").addEventListener("click",searchAirport);
-document.getElementById("airportSearch").addEventListener("keydown",e=>{
-    if(e.key==="Enter")searchAirport();
-});
+/* SUNUCU VE VERİTABANI */
 
-function renderUsers(id,users,message){
-    const element=document.getElementById(id);
-    element.replaceChildren();
-
-    if(!users||users.length===0){
-        element.textContent=message;
-        element.className="empty";
-        return;
-    }
-
-    element.className="";
-    users.forEach(user=>{
-        const item=document.createElement("div");
-        item.className="person";
-
-        const dot=document.createElement("span");
-        dot.className="dot";
-
-        const name=document.createElement("strong");
-        name.textContent=user.username||"Unknown pilot";
-
-        const details=document.createElement("small");
-        details.textContent=user.callsign||user.role||"";
-
-        item.append(dot,name,details);
-        element.appendChild(item);
+async function loadServerStatus() {
+  try {
+    const response = await fetch("/api/status", {
+      cache: "no-store"
     });
+
+    if (!response.ok) throw new Error("Server status unavailable");
+
+    const data = await response.json();
+
+    document.getElementById("apiStatus").textContent =
+      data.status === "online" ? "ONLINE" : "OFFLINE";
+
+    document.getElementById("databaseStatus").textContent =
+      data.database === "connected" ? "CONNECTED" : "UNKNOWN";
+
+  } catch (error) {
+    document.getElementById("apiStatus").textContent = "OFFLINE";
+    document.getElementById("databaseStatus").textContent = "UNKNOWN";
+  }
 }
 
-async function loadPresence(){
-    try{
-        const response=await fetch("/api/presence");
-        if(!response.ok)throw new Error("Server error");
+/* UÇAK TELEMETRİSİ */
 
-        const data=await response.json();
+function clearFlightTraffic() {
+  document.getElementById("flightCount").textContent = "0";
 
-        document.getElementById("pilotCount").textContent=data.onlinePilots??0;
-        document.getElementById("atcCount").textContent=data.atcCount??0;
-        document.getElementById("supCount").textContent=data.supCount??0;
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
 
-        renderUsers("atcList",data.atc,"No active ATC controllers.");
-        renderUsers("supList",data.sup,"No active supervisors.");
+  cell.colSpan = 6;
+  cell.className = "table-empty";
+  cell.textContent =
+    "Canlı uçuş telemetrisi API'si henüz kurulmadı. " +
+    "MSFS 2024 bağlantısı tamamlandığında gerçek uçaklar burada görünecek.";
 
-        document.getElementById("connectionStatus").textContent="Server connected.";
+  row.appendChild(cell);
 
-    }catch(error){
-        document.getElementById("connectionStatus").textContent="Server connection failed.";
-        console.error(error);
-    }
+  const table = document.getElementById("flightTable");
+  table.replaceChildren(row);
 }
+
+/* YENİLEME */
+
+async function refreshAll() {
+  await Promise.all([
+    loadPresence(),
+    loadServerStatus()
+  ]);
+
+  clearFlightTraffic();
+}
+
+document.getElementById("refreshButton")
+  .addEventListener("click", refreshAll);
+
+/* BAŞLANGIÇ */
 
 loadAirports();
-loadPresence();
-setInterval(loadPresence,30000);
+refreshAll();
+
+setInterval(refreshAll, 15000);
+setInterval(loadAirports, 30 * 60 * 1000);
+
 </script>
 
 <script src="/presence.js"></script>
+
 </body>
 </html>
